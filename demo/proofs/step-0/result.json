@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "totalSeconds": 72,
+  "states": [
+    "healthy",
+    "poisoned",
+    "issue_open",
+    "bisecting",
+    "suspect_found",
+    "quarantining",
+    "recovering",
+    "resolved",
+    "meta",
+    "title_card"
+  ],
+  "sections": [
+    "## Shot table",
+    "## State storyboard",
+    "## Required transition order",
+    "## Honesty map",
+    "SUSPECT MEMORIES",
+    "Git bisect for an agent's learned behavior."
+  ]
+}

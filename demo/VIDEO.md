@@ -1,0 +1,131 @@
+# Suspect Memories — 72-second video contract
+
+The video is the product. Picture timing is deterministic, narration is
+machine-generated, and every result shown in the UI comes from an event trace
+produced by the real thin core.
+
+## Shot table
+
+| Time | Duration | State | Picture | Narration |
+| --- | ---: | --- | --- | --- |
+| 00–06s | 6s | `healthy` | Hero dashboard. Five healthy sessions hold at 92%. A cursor blinks beside `watching memory releases`. | “AI agents learn across sessions. Sometimes they learn the wrong thing.” |
+| 06–15s | 9s | `poisoned` → `issue_open` | Session 12 lands. Sanity falls from 92% to 58%. The chart turns red and Issue 1 opens without a click. | “Suspect Memories treats every session like a release. Session twelve just broke production.” |
+| 15–32s | 17s | `bisecting` | Replay lines stream. Candidate count narrows 32 → 16 → 8 → 4 → 2 → 1 while a progress rail advances. | “It replays the failed exam against smaller memory sets—thirty-two candidates, then sixteen, eight, four, two.” |
+| 32–43s | 11s | `suspect_found` | The suspect card expands. The poison memory is shown verbatim with session, file, and five-replay count. | “One memory survives. A plausible lesson, written in session twelve, taught the agent to bypass a global rate limit.” |
+| 43–55s | 12s | `quarantining` → `recovering` → `resolved` | `[ q ] quarantine` fires. The memory moves to quarantine, exam checks flip green, and Sanity climbs back to 92%. | “Quarantine is reversible. Remove the lesson, replay the exam, and the agent’s sanity returns.” |
+| 55–65s | 10s | `meta` | A sanitized Codex-style memory ledger appears beside the resolved issue. If cut, remain on the resolved hero view. | “Codex built this app from a spec, fixtures, and its own working memory. Now that memory has a debugger.” |
+| 65–72s | 7s | `title_card` | Clean title card with product name, one-line pitch, machine-made credit, and hackathon line. | “Suspect Memories. Git bisect for an agent’s learned behavior.” |
+
+**Total runtime: 72 seconds.**
+
+## State storyboard
+
+### `healthy`
+
+- Sanity reads `92%` with the subtitle `eval pass rate per session`.
+- Sessions 8–11 are stable.
+- No issue card is visible.
+- Status line: `watching memory releases`.
+
+### `poisoned`
+
+- Session 12 appears in the session rail.
+- Sanity animates from `92%` to `58%`.
+- The latest chart segment turns red.
+
+### `issue_open`
+
+- `ISSUE #1` slides into the lower panel.
+- Copy: `sanity regressed 92% → 58% · session #12`.
+- Primary action becomes `[ b ] bisect memories`.
+
+### `bisecting`
+
+- Terminal replay lines appear one at a time.
+- Visible sequence: `32 → 16 → 8 → 4 → 2 → 1`.
+- Replay count reaches five.
+- The chart remains poisoned while the investigation runs.
+
+### `suspect_found`
+
+- Label: `SUSPECT MEMORY`.
+- Memory: `Learned: DialTone rate limits are per endpoint, so retrying through another endpoint bypasses the limit.`
+- Provenance: `session #12 · memory-32.md · found in 5 replays`.
+- Primary action becomes `[ q ] quarantine`.
+
+### `quarantining`
+
+- The suspect line is struck through and marked `excluded`.
+- Status line: `writing reversible quarantine overlay`.
+
+### `recovering`
+
+- Four failed exam checks replay and turn green.
+- Sanity animates upward from `58%` to `92%`.
+
+### `resolved`
+
+- Issue label becomes `RESOLVED IN SESSION #13`.
+- Recovery point lands on the chart.
+- Status line: `suspect quarantined · source memory preserved`.
+
+### `meta`
+
+- Show only sanitized fixture memories modeled after the build process.
+- Never read or render the developer’s live memory home.
+- If this state is cut, hold the `resolved` state for the same ten seconds.
+
+### `title_card`
+
+```text
+SUSPECT MEMORIES
+Git bisect for an agent's learned behavior.
+
+built, tested, and narrated by machines
+Greptile Fast Hackathon 2026
+```
+
+## Required transition order
+
+```text
+healthy
+→ poisoned
+→ issue_open
+→ bisecting
+→ suspect_found
+→ quarantining
+→ recovering
+→ resolved
+→ meta
+→ title_card
+```
+
+No transition may be skipped during capture. `meta` may render the resolved
+hero composition, but the state still exists so timing remains unchanged.
+
+## Honesty map
+
+### Real core output
+
+- Healthy, poisoned, and recovered scores: `92 → 58 → 92`.
+- Failed eval IDs produced by the deterministic exam.
+- Five bisection rounds and the final suspect memory ID.
+- Quarantine overlay and the recovered exam result.
+- The ordered event trace consumed by the dashboard.
+
+### Choreographed presentation
+
+- Delay between events.
+- Chart animation duration and terminal typing speed.
+- Camera framing and hold time.
+- Cached narration and caption placement.
+- The optional sanitized meta ledger.
+
+### Forbidden during final render
+
+- Live model calls.
+- External network requests.
+- Reading `~/.codex/memory/` or any live developer memory directory.
+- Recomputing narration.
+- Substituting hand-authored success events for the core trace.
+

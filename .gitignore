@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.vite/
+demo/audio/
+demo/capture/
+demo/video.mp4
+demo/video-first.mp4
+demo/video-second.mp4
+demo/.codex-home/
+demo/state/
+*.log
+Full SPEC.md
