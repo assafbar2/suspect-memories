@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "invalidTransitionBlocked": true,
+  "expectedStates": [
+    "healthy",
+    "poisoned",
+    "issue_open",
+    "bisecting",
+    "suspect_found",
+    "quarantining",
+    "recovering",
+    "resolved",
+    "meta",
+    "title_card"
+  ],
+  "observed": [
+    "healthy",
+    "poisoned",
+    "issue_open",
+    "bisecting",
+    "suspect_found",
+    "quarantining",
+    "recovering",
+    "resolved",
+    "meta",
+    "title_card"
+  ]
+}

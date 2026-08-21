@@ -35,3 +35,13 @@
 - Visual inspection: healthy, suspect, resolved, and title frames accepted; healthy eval panel corrected before commit
 - Finished: 2026-08-21T22:08:45Z
 - Elapsed: 3 minutes 9 seconds
+
+## Step 3 — deterministic demo rig
+
+- Started: 2026-08-21T22:09:14Z
+- Budget: 35 minutes
+- Scope: strict state machine, authored timeline, isolated reset, Playwright walk
+- Proof command: `pnpm reset && pnpm proof:rig`
+- Proof result: passed — invalid jump rejected; all ten states observed in order; 3.2-second proof capture written
+- Finished: 2026-08-21T22:10:11Z
+- Elapsed: 57 seconds

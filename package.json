@@ -10,7 +10,9 @@
   "scripts": {
     "dev": "vite --config packages/dashboard/vite.config.ts",
     "build": "vite build --config packages/dashboard/vite.config.ts",
-    "proof:dashboard": "node demo/proofs/step-2/capture-states.mjs"
+    "reset": "node demo/reset.mjs",
+    "proof:dashboard": "node demo/proofs/step-2/capture-states.mjs",
+    "proof:rig": "node demo/proofs/step-3/verify-rig.mjs"
   },
   "devDependencies": {
     "playwright": "1.62.1",
@@ -18,4 +20,3 @@
     "vite": "8.2.2"
   }
 }
-

@@ -15,6 +15,17 @@ const states = [
 
 type DemoState = (typeof states)[number];
 
+declare global {
+  interface Window {
+    suspectDemo: {
+      getState: () => DemoState;
+      getStates: () => readonly DemoState[];
+      transition: (next: DemoState) => DemoState;
+      reset: () => DemoState;
+    };
+  }
+}
+
 const stateLabels: Record<DemoState, string> = {
   healthy: "WATCHING",
   poisoned: "REGRESSION",
@@ -281,12 +292,40 @@ const render = (state: DemoState): void => {
 };
 
 const navigate = (direction: number): void => {
-  const index = stateIndex(currentState());
+  const index = stateIndex(activeState);
   const next = states[Math.min(states.length - 1, Math.max(0, index + direction))];
+  if (direction > 0) transition(next);
+  else setState(next);
+};
+
+const setState = (next: DemoState): DemoState => {
+  activeState = next;
   const url = new URL(window.location.href);
   url.searchParams.set("state", next);
   window.history.replaceState({}, "", url);
   render(next);
+  window.dispatchEvent(new CustomEvent("suspect:state", { detail: { state: next } }));
+  return next;
+};
+
+const transition = (next: DemoState): DemoState => {
+  const currentIndex = stateIndex(activeState);
+  const expected = states[currentIndex + 1];
+  if (next !== expected) {
+    throw new Error(`Invalid demo transition: ${activeState} → ${next}; expected ${expected ?? "end"}`);
+  }
+  return setState(next);
+};
+
+const resetDemo = (): DemoState => setState("healthy");
+
+let activeState = currentState();
+
+window.suspectDemo = {
+  getState: () => activeState,
+  getStates: () => states,
+  transition,
+  reset: resetDemo,
 };
 
 window.addEventListener("keydown", (event) => {
@@ -294,4 +333,4 @@ window.addEventListener("keydown", (event) => {
   if (event.key === "ArrowLeft") navigate(-1);
 });
 
-render(currentState());
+render(activeState);
