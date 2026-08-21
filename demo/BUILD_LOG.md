@@ -57,3 +57,16 @@
 - Audit result: 92 → 58 → 92; memory-32; five replays; reversible quarantine; eight core states
 - Finished: 2026-08-21T22:14:30Z
 - Elapsed: 3 minutes 57 seconds
+
+## Step 5 — integration and rehearsal
+
+- Started: 2026-08-21T22:15:21Z
+- Budget: 30 minutes
+- Scope: serve the generated core trace directly to the dashboard and rehearse twice
+- Fake-source rule: dashboard may choreograph timing but may not own scores, rounds, suspect text, or recovery
+- Proof command: `pnpm reset && pnpm build && pnpm proof:integration`
+- Proof result: passed — dashboard loaded the disk trace exactly and completed two full rehearsals
+- Fake-source check: no hardcoded poison text, score returns, or seeded bisect table remain in dashboard source
+- Visual inspection: resolved frame accepted with trace-derived score, suspect, replay count, and quarantine state
+- Finished: 2026-08-21T22:17:32Z
+- Elapsed: 2 minutes 11 seconds

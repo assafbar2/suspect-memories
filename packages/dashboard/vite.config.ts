@@ -3,6 +3,7 @@ import { defineConfig } from "vite";
 
 export default defineConfig({
   root: fileURLToPath(new URL(".", import.meta.url)),
+  publicDir: fileURLToPath(new URL("../../demo/generated", import.meta.url)),
   server: {
     host: "127.0.0.1",
     port: 4173,
@@ -18,4 +19,3 @@ export default defineConfig({
     emptyOutDir: true,
   },
 });
-

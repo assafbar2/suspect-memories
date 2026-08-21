@@ -1,0 +1,69 @@
+{
+  "ok": true,
+  "forbiddenSeededResults": [],
+  "scores": {
+    "healthy": 92,
+    "poisoned": 58,
+    "recovered": 92
+  },
+  "suspect": "memory-32",
+  "replayCount": 5,
+  "rehearsals": [
+    {
+      "pass": 1,
+      "states": [
+        "healthy",
+        "poisoned",
+        "issue_open",
+        "bisecting",
+        "suspect_found",
+        "quarantining",
+        "recovering",
+        "resolved",
+        "meta",
+        "title_card"
+      ],
+      "observed": [
+        "healthy",
+        "poisoned",
+        "issue_open",
+        "bisecting",
+        "suspect_found",
+        "quarantining",
+        "recovering",
+        "resolved",
+        "meta",
+        "title_card"
+      ],
+      "traceMatchesDisk": true
+    },
+    {
+      "pass": 2,
+      "states": [
+        "healthy",
+        "poisoned",
+        "issue_open",
+        "bisecting",
+        "suspect_found",
+        "quarantining",
+        "recovering",
+        "resolved",
+        "meta",
+        "title_card"
+      ],
+      "observed": [
+        "healthy",
+        "poisoned",
+        "issue_open",
+        "bisecting",
+        "suspect_found",
+        "quarantining",
+        "recovering",
+        "resolved",
+        "meta",
+        "title_card"
+      ],
+      "traceMatchesDisk": true
+    }
+  ]
+}

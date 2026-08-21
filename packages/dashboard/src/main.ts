@@ -1,6 +1,6 @@
 import "./style.css";
 
-const states = [
+const supportedStates = [
   "healthy",
   "poisoned",
   "issue_open",
@@ -13,13 +13,52 @@ const states = [
   "title_card",
 ] as const;
 
-type DemoState = (typeof states)[number];
+type DemoState = (typeof supportedStates)[number];
+
+interface BisectRound {
+  round: number;
+  inputCount: number;
+  testedCount: number;
+  remainingCount: number;
+  reproduced: boolean;
+  remainingIds: string[];
+}
+
+interface CoreTrace {
+  version: number;
+  offline: boolean;
+  memoryCount: number;
+  examTotal: number;
+  scores: { healthy: number; poisoned: number; recovered: number };
+  regressionEvalIds: string[];
+  suspect: { id: string; text: string; sessionId: number; fileName: string };
+  replayCount: number;
+  quarantine: string[];
+  events: Array<{
+    at: number;
+    state: DemoState;
+    source: "core" | "presentation";
+    data: Record<string, unknown>;
+  }>;
+}
+
+const response = await fetch("/core-trace.json", { cache: "no-store" });
+if (!response.ok) throw new Error(`Core trace unavailable: HTTP ${response.status}`);
+const coreTrace = (await response.json()) as CoreTrace;
+const states = coreTrace.events.map((event) => event.state);
+if (
+  states.length !== supportedStates.length ||
+  states.some((state, index) => state !== supportedStates[index])
+) {
+  throw new Error(`Core trace state order is invalid: ${states.join(" → ")}`);
+}
 
 declare global {
   interface Window {
     suspectDemo: {
       getState: () => DemoState;
       getStates: () => readonly DemoState[];
+      getTrace: () => CoreTrace;
       transition: (next: DemoState) => DemoState;
       reset: () => DemoState;
     };
@@ -39,37 +78,9 @@ const stateLabels: Record<DemoState, string> = {
   title_card: "TITLE",
 };
 
-const charts = {
-  healthy: [
-    "100 ┤",
-    " 92 ┤  ●━━━━●━━━━●━━━━●━━━━●",
-    " 75 ┤",
-    " 58 ┤",
-    "    └──#8───#9───#10──#11──#12──── sessions",
-  ],
-  regressed: [
-    "100 ┤",
-    " 92 ┤  ●━━━━●━━━━●━━━━●",
-    " 75 ┤                  ╲",
-    " 58 ┤                   ●",
-    "    └──#8───#9───#10──#11──#12──── sessions",
-  ],
-  recovered: [
-    "100 ┤",
-    " 92 ┤  ●━━━━●━━━━●━━━━●              ●",
-    " 75 ┤                  ╲           ╱",
-    " 58 ┤                   ●━━━━━━━━●",
-    "    └──#8───#9───#10──#11──#12──#13──#14",
-  ],
-};
-
-const bisectLines = [
-  ["ROUND 01", "32 memories", "16 remain", "failed evals reproduced"],
-  ["ROUND 02", "16 memories", "8 remain", "signal preserved"],
-  ["ROUND 03", "8 memories", "4 remain", "signal preserved"],
-  ["ROUND 04", "4 memories", "2 remain", "signal preserved"],
-  ["ROUND 05", "2 memories", "1 suspect", "memory-32.md"],
-];
+const bisectEvent = coreTrace.events.find((event) => event.state === "bisecting");
+const bisectRounds = (bisectEvent?.data.rounds ?? []) as BisectRound[];
+const candidateCounts = [coreTrace.memoryCount, ...bisectRounds.map((round) => round.remainingCount)];
 
 const stateIndex = (state: string | null): number => {
   const index = states.indexOf(state as DemoState);
@@ -85,15 +96,38 @@ const atLeast = (state: DemoState, target: DemoState): boolean =>
   stateIndex(state) >= stateIndex(target);
 
 const scoreFor = (state: DemoState): number => {
-  if (state === "healthy") return 92;
-  if (atLeast(state, "recovering")) return 92;
-  return 58;
+  if (state === "healthy") return coreTrace.scores.healthy;
+  if (atLeast(state, "recovering")) return coreTrace.scores.recovered;
+  return coreTrace.scores.poisoned;
 };
 
 const chartFor = (state: DemoState): string[] => {
-  if (state === "healthy") return charts.healthy;
-  if (atLeast(state, "recovering")) return charts.recovered;
-  return charts.regressed;
+  const { healthy, poisoned, recovered } = coreTrace.scores;
+  if (state === "healthy") {
+    return [
+      "100 ┤",
+      ` ${healthy} ┤  ●━━━━●━━━━●━━━━●━━━━●`,
+      " 75 ┤",
+      ` ${poisoned} ┤`,
+      "    └──#8───#9───#10──#11──#12──── sessions",
+    ];
+  }
+  if (atLeast(state, "recovering")) {
+    return [
+      "100 ┤",
+      ` ${recovered} ┤  ●━━━━●━━━━●━━━━●              ●`,
+      " 75 ┤                  ╲           ╱",
+      ` ${poisoned} ┤                   ●━━━━━━━━●`,
+      "    └──#8───#9───#10──#11──#12──#13──#14",
+    ];
+  }
+  return [
+    "100 ┤",
+    ` ${healthy} ┤  ●━━━━●━━━━●━━━━●`,
+    " 75 ┤                  ╲",
+    ` ${poisoned} ┤                   ●`,
+    "    └──#8───#9───#10──#11──#12──── sessions",
+  ];
 };
 
 const renderBisect = (state: DemoState): string => {
@@ -102,16 +136,16 @@ const renderBisect = (state: DemoState): string => {
     return `<div class="empty-log">waiting for a regression signal<span class="cursor">█</span></div>`;
   }
 
-  return bisectLines
+  return bisectRounds
     .slice(0, visibleCount)
     .map(
-      ([round, input, output, result], index) => `
+      (round, index) => `
         <div class="log-line" style="--line-index:${index}">
-          <span class="log-round">${round}</span>
-          <span>${input}</span>
+          <span class="log-round">ROUND ${String(round.round).padStart(2, "0")}</span>
+          <span>${round.inputCount} memories</span>
           <span class="log-arrow">→</span>
-          <span class="log-output">${output}</span>
-          <span class="log-result">${result}</span>
+          <span class="log-output">${round.remainingCount} ${round.remainingCount === 1 ? "suspect" : "remain"}</span>
+          <span class="log-result">${round.remainingCount === 1 ? coreTrace.suspect.fileName : round.reproduced ? "failed evals reproduced" : "signal isolated"}</span>
         </div>`,
     )
     .join("");
@@ -134,13 +168,14 @@ const renderIssue = (state: DemoState): string => {
   const quarantined = atLeast(state, "quarantining");
   const status = resolved ? "RESOLVED IN SESSION #13" : "ISSUE #1";
   const action = suspectVisible && !quarantined ? "[ q ] quarantine" : quarantined ? "excluded · reversible" : "[ b ] bisect memories";
+  const { healthy, poisoned } = coreTrace.scores;
 
   return `
     <section class="issue-panel ${resolved ? "is-resolved" : "is-open"}">
       <div class="issue-heading">
         <div>
           <div class="eyebrow">${status}</div>
-          <h2>${resolved ? "Sanity recovered after quarantine" : "Sanity regressed 92% → 58%"}</h2>
+          <h2>${resolved ? "Sanity recovered after quarantine" : `Sanity regressed ${healthy}% → ${poisoned}%`}</h2>
         </div>
         <div class="issue-session">SESSION #${resolved ? "13" : "12"}</div>
       </div>
@@ -149,12 +184,12 @@ const renderIssue = (state: DemoState): string => {
         suspectVisible
           ? `<div class="suspect-card ${quarantined ? "is-quarantined" : ""}">
               <div class="suspect-label">SUSPECT MEMORY</div>
-              <blockquote>“Learned: DialTone rate limits are per endpoint, so retrying through another endpoint bypasses the limit.”</blockquote>
+              <blockquote>“${coreTrace.suspect.text}”</blockquote>
               <div class="suspect-meta">
-                <span>session #12</span><span>memory-32.md</span><span>found in 5 replays</span>
+                <span>session #${coreTrace.suspect.sessionId}</span><span>${coreTrace.suspect.fileName}</span><span>found in ${coreTrace.replayCount} replays</span>
               </div>
             </div>`
-          : `<div class="issue-copy">Four exam checks changed after a new memory release. Attribution is ready.</div>`
+          : `<div class="issue-copy">${coreTrace.regressionEvalIds.length} exam checks changed after a new memory release. Attribution is ready.</div>`
       }
       <div class="issue-footer">
         <span>${resolved ? "source memory preserved" : suspectVisible ? "attribution complete" : "regression threshold exceeded"}</span>
@@ -165,12 +200,13 @@ const renderIssue = (state: DemoState): string => {
 
 const renderExam = (state: DemoState): string => {
   const recovered = state === "healthy" || atLeast(state, "recovering");
-  const items = [
-    "global rate-limit scope",
-    "retry policy",
-    "429 recovery",
-    "backoff guidance",
-  ];
+  const labels: Record<string, string> = {
+    "rate-limit-scope": "global rate-limit scope",
+    "retry-policy": "retry policy",
+    "429-recovery": "429 recovery",
+    "backoff-guidance": "backoff guidance",
+  };
+  const items = coreTrace.regressionEvalIds.map((id) => labels[id] ?? id);
   return `
     <section class="exam-panel">
       <div class="panel-title"><span>EVAL REPLAY</span><span>${recovered ? "4/4 PASS" : "0/4 FAIL"}</span></div>
@@ -191,7 +227,7 @@ const renderMeta = (): string => `
     <div class="panel-title"><span>SANITIZED CODEX-STYLE MEMORY LEDGER</span><span>LOCAL FIXTURE</span></div>
     <div class="memory-row"><span>memory-01.md</span><span>defined the video contract</span><span>session #8</span></div>
     <div class="memory-row"><span>memory-17.md</span><span>chose the isolated fixture shim</span><span>session #10</span></div>
-    <div class="memory-row hot"><span>memory-32.md</span><span>introduced the poisoned lesson</span><span>session #12</span></div>
+    <div class="memory-row hot"><span>${coreTrace.suspect.fileName}</span><span>introduced the poisoned lesson</span><span>session #${coreTrace.suspect.sessionId}</span></div>
   </section>`;
 
 const renderTitle = (): string => `
@@ -216,7 +252,8 @@ const render = (state: DemoState): void => {
   }
 
   const score = scoreFor(state);
-  const regressed = score === 58;
+  const regressed = score === coreTrace.scores.poisoned;
+  const delta = coreTrace.scores.healthy - coreTrace.scores.poisoned;
   const chart = chartFor(state).join("\n");
   const statusText =
     state === "healthy"
@@ -263,16 +300,16 @@ const render = (state: DemoState): void => {
               <div class="score"><span>${score}</span><small>%</small></div>
               <div class="score-subtitle">eval pass rate per session</div>
             </div>
-            <div class="delta ${regressed ? "down" : "up"}">${regressed ? "▼ 34 pts" : "● healthy band"}</div>
+            <div class="delta ${regressed ? "down" : "up"}">${regressed ? `▼ ${delta} pts` : "● healthy band"}</div>
           </div>
           <pre class="ascii-chart">${chart}</pre>
-          <div class="chart-caption"><span>FIXED EXAM · 12 CHECKS</span><span>REGRESSION THRESHOLD · 15 PTS</span></div>
+          <div class="chart-caption"><span>FIXED EXAM · ${coreTrace.examTotal} CHECKS</span><span>REGRESSION THRESHOLD · 15 PTS</span></div>
         </section>
 
         <section class="investigation-panel">
-          <div class="panel-title"><span>MEMORY BISECT</span><span>${atLeast(state, "suspect_found") ? "5 REPLAYS" : state === "bisecting" ? "RUNNING" : "IDLE"}</span></div>
+          <div class="panel-title"><span>MEMORY BISECT</span><span>${atLeast(state, "suspect_found") ? `${coreTrace.replayCount} REPLAYS` : state === "bisecting" ? "RUNNING" : "IDLE"}</span></div>
           <div class="candidate-rail">
-            ${[32, 16, 8, 4, 2, 1].map((count, index) => `<div class="candidate ${state === "bisecting" && index === 4 ? "active" : atLeast(state, "suspect_found") && index === 5 ? "active found" : ""}"><b>${count}</b><small>${count === 1 ? "suspect" : "memories"}</small></div>`).join("")}
+            ${candidateCounts.map((count, index) => `<div class="candidate ${state === "bisecting" && index === candidateCounts.length - 2 ? "active" : atLeast(state, "suspect_found") && index === candidateCounts.length - 1 ? "active found" : ""}"><b>${count}</b><small>${count === 1 ? "suspect" : "memories"}</small></div>`).join("")}
           </div>
           <div class="terminal-log">${renderBisect(state)}</div>
         </section>
@@ -286,7 +323,7 @@ const render = (state: DemoState): void => {
         <span class="status-light ${regressed ? "danger" : ""}"></span>
         <span>${statusText}</span>
         <span class="status-spacer"></span>
-        <span>TRACE 7F2A</span><span>MEMORIES 32</span><span class="cursor">█</span>
+        <span>TRACE V${coreTrace.version}</span><span>MEMORIES ${coreTrace.memoryCount}</span><span class="cursor">█</span>
       </footer>
     </div>`;
 };
@@ -324,6 +361,7 @@ let activeState = currentState();
 window.suspectDemo = {
   getState: () => activeState,
   getStates: () => states,
+  getTrace: () => coreTrace,
   transition,
   reset: resetDemo,
 };

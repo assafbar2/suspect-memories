@@ -43,6 +43,7 @@ export const generateCoreTrace = async (repositoryRoot: string) => {
     generatedAt: "2026-08-21T22:00:00Z",
     offline: true,
     memoryCount: allMemories.length,
+    examTotal: exam.length,
     scores: { healthy: healthy.score, poisoned: poisoned.score, recovered: recovered.score },
     regressionEvalIds,
     suspect: bisect.suspect,
@@ -59,4 +60,3 @@ export const writeCoreTrace = async (repositoryRoot: string, outputPath: string)
   await writeFile(resolvedOutput, `${JSON.stringify(trace, null, 2)}\n`);
   return trace;
 };
-

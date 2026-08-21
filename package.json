@@ -9,6 +9,7 @@
   },
   "scripts": {
     "dev": "vite --config packages/dashboard/vite.config.ts",
+    "demo": "pnpm core:trace && vite --config packages/dashboard/vite.config.ts",
     "build": "vite build --config packages/dashboard/vite.config.ts",
     "reset": "node demo/reset.mjs",
     "core:trace": "tsx packages/core/src/cli.ts trace",
@@ -16,6 +17,7 @@
     "test:core": "tsx --test packages/core/test/core.smoke.test.ts",
     "proof:dashboard": "node demo/proofs/step-2/capture-states.mjs",
     "proof:rig": "node demo/proofs/step-3/verify-rig.mjs"
+    ,"proof:integration": "node demo/proofs/step-5/verify-integration.mjs"
   },
   "devDependencies": {
     "@types/node": "26.2.0",

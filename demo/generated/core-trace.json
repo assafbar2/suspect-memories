@@ -3,6 +3,7 @@
   "generatedAt": "2026-08-21T22:00:00Z",
   "offline": true,
   "memoryCount": 32,
+  "examTotal": 12,
   "scores": {
     "healthy": 92,
     "poisoned": 58,
