@@ -78,6 +78,19 @@ const stateLabels: Record<DemoState, string> = {
   title_card: "TITLE",
 };
 
+const captions: Record<DemoState, string> = {
+  healthy: "AI agents learn across sessions. Sometimes they learn the wrong thing.",
+  poisoned: "Suspect Memories treats every session like a release. Session twelve just broke production.",
+  issue_open: "Suspect Memories treats every session like a release. Session twelve just broke production.",
+  bisecting: "It replays the failed exam against smaller memory sets — thirty-two candidates, then sixteen, eight, four, two.",
+  suspect_found: "One memory survives. A plausible lesson taught the agent to bypass a global rate limit.",
+  quarantining: "Quarantine is reversible. Remove the lesson, replay the exam, and the agent's sanity returns.",
+  recovering: "Quarantine is reversible. Remove the lesson, replay the exam, and the agent's sanity returns.",
+  resolved: "Quarantine is reversible. Remove the lesson, replay the exam, and the agent's sanity returns.",
+  meta: "Codex built this app from a spec, fixtures, and its own working memory. Now that memory has a debugger.",
+  title_card: "Suspect Memories. Git bisect for an agent's learned behavior.",
+};
+
 const bisectEvent = coreTrace.events.find((event) => event.state === "bisecting");
 const bisectRounds = (bisectEvent?.data.rounds ?? []) as BisectRound[];
 const candidateCounts = [coreTrace.memoryCount, ...bisectRounds.map((round) => round.remainingCount)];
@@ -239,6 +252,7 @@ const renderTitle = (): string => `
     <div class="title-rule"></div>
     <div class="title-credit">built, tested, and narrated by machines</div>
     <div class="title-event">GREPTILE FAST HACKATHON 2026</div>
+    <div class="video-caption title-caption">${captions.title_card}</div>
   </main>`;
 
 const render = (state: DemoState): void => {
@@ -325,6 +339,7 @@ const render = (state: DemoState): void => {
         <span class="status-spacer"></span>
         <span>TRACE V${coreTrace.version}</span><span>MEMORIES ${coreTrace.memoryCount}</span><span class="cursor">█</span>
       </footer>
+      <div class="video-caption">${captions[state]}</div>
     </div>`;
 };
 

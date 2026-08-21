@@ -1,0 +1,38 @@
+[
+  {
+    "start": 0.3,
+    "end": 5.7,
+    "text": "AI agents learn across sessions. Sometimes they learn the wrong thing."
+  },
+  {
+    "start": 6.3,
+    "end": 14.5,
+    "text": "Suspect Memories treats every session like a release. Session twelve just broke production."
+  },
+  {
+    "start": 15.4,
+    "end": 31.4,
+    "text": "It replays the failed exam against smaller memory sets: thirty-two candidates, then sixteen, eight, four, two."
+  },
+  {
+    "start": 32.4,
+    "end": 42.5,
+    "text": "One memory survives. A plausible lesson, written in session twelve, taught the agent to bypass a global rate limit."
+  },
+  {
+    "start": 43.4,
+    "end": 54.5,
+    "text": "Quarantine is reversible. Remove the lesson, replay the exam, and the agent's sanity returns."
+  },
+  {
+    "start": 55.4,
+    "end": 64.4,
+    "text": "Codex built this app from a spec, fixtures, and its own working memory. Now that memory has a debugger."
+  },
+  {
+    "start": 65.3,
+    "end": 71.5,
+    "text": "Suspect Memories. Git bisect for an agent's learned behavior."
+  }
+]
+

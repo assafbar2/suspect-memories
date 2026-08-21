@@ -70,3 +70,18 @@
 - Visual inspection: resolved frame accepted with trace-derived score, suspect, replay count, and quarantine state
 - Finished: 2026-08-21T22:17:32Z
 - Elapsed: 2 minutes 11 seconds
+
+## Step 6 — render and brand polish
+
+- Started: 2026-08-21T22:18:12Z
+- Budget: 35 minutes
+- Scope: cinematic motion, offline narration, burned-in captions, final render, README, contact sheet
+- Offline rule: strip model credentials and abort every non-local browser request
+- Proof command: `env -u OPENAI_API_KEY -u ANTHROPIC_API_KEY DEMO_OFFLINE=1 pnpm proof:video`
+- Proof result: passed — two credential-free offline renders completed at 72 seconds, 1440×900, H.264 + stereo AAC
+- Timing proof: seven sampled frames across both renders exceeded 0.98 SSIM; contact sheet inspected
+- Muted watch: completed at 1× playback; video ended at 72 seconds
+- Network proof: browser attempted zero non-local requests; source scan found zero model-call paths
+- Privacy scan: no API keys, user home paths, or private data found in fixtures, narration, captions, logs, or README
+- Finished: 2026-08-21T22:38:23Z
+- Elapsed: 20 minutes 11 seconds

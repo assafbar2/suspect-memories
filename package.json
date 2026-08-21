@@ -10,14 +10,16 @@
   "scripts": {
     "dev": "vite --config packages/dashboard/vite.config.ts",
     "demo": "pnpm core:trace && vite --config packages/dashboard/vite.config.ts",
+    "video": "DEMO_OFFLINE=1 node demo/render-video.mjs",
     "build": "vite build --config packages/dashboard/vite.config.ts",
     "reset": "node demo/reset.mjs",
     "core:trace": "tsx packages/core/src/cli.ts trace",
     "audit:core": "node demo/proofs/step-4/core-audit.mjs",
     "test:core": "tsx --test packages/core/test/core.smoke.test.ts",
     "proof:dashboard": "node demo/proofs/step-2/capture-states.mjs",
-    "proof:rig": "node demo/proofs/step-3/verify-rig.mjs"
-    ,"proof:integration": "node demo/proofs/step-5/verify-integration.mjs"
+    "proof:rig": "node demo/proofs/step-3/verify-rig.mjs",
+    "proof:integration": "node demo/proofs/step-5/verify-integration.mjs",
+    "proof:video": "node demo/proofs/step-6/verify-final.mjs"
   },
   "devDependencies": {
     "@types/node": "26.2.0",

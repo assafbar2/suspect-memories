@@ -1,0 +1,125 @@
+{
+  "ok": true,
+  "credentialsRemoved": true,
+  "forbiddenModelCalls": [],
+  "timingIdentical": true,
+  "perceptualSimilarity": [
+    {
+      "second": 3,
+      "ssim": 0.981618
+    },
+    {
+      "second": 8,
+      "ssim": 0.990503
+    },
+    {
+      "second": 20,
+      "ssim": 0.983512
+    },
+    {
+      "second": 37,
+      "ssim": 0.984756
+    },
+    {
+      "second": 49,
+      "ssim": 0.987166
+    },
+    {
+      "second": 60,
+      "ssim": 0.998126
+    },
+    {
+      "second": 68,
+      "ssim": 0.991533
+    }
+  ],
+  "passes": [
+    {
+      "pass": 1,
+      "duration": 72,
+      "video": {
+        "codec": "h264",
+        "width": 1440,
+        "height": 900
+      },
+      "audio": {
+        "codec": "aac",
+        "channels": 2
+      },
+      "frameHashes": [
+        {
+          "second": 3,
+          "hash": "MD5=953bae9164b833acee52eb6120c2db6a"
+        },
+        {
+          "second": 8,
+          "hash": "MD5=9236da3c9089de44e51b2897b426ede9"
+        },
+        {
+          "second": 20,
+          "hash": "MD5=7e0c0422e39baada28ac834f5fea53a7"
+        },
+        {
+          "second": 37,
+          "hash": "MD5=a19ec7b465ad75deb2b97c709fdcc425"
+        },
+        {
+          "second": 49,
+          "hash": "MD5=0766216f04b12d24186eb8426acff7d8"
+        },
+        {
+          "second": 60,
+          "hash": "MD5=578ea550d443dbf0aef2b4ace673732d"
+        },
+        {
+          "second": 68,
+          "hash": "MD5=c49507e5f8abb1e0033d586145046d6f"
+        }
+      ]
+    },
+    {
+      "pass": 2,
+      "duration": 72,
+      "video": {
+        "codec": "h264",
+        "width": 1440,
+        "height": 900
+      },
+      "audio": {
+        "codec": "aac",
+        "channels": 2
+      },
+      "frameHashes": [
+        {
+          "second": 3,
+          "hash": "MD5=3c271f27e41e614ee54aa059b2b6cf3e"
+        },
+        {
+          "second": 8,
+          "hash": "MD5=5189220bd656216251dba3336aff4daa"
+        },
+        {
+          "second": 20,
+          "hash": "MD5=6c2549d17e3d582a80944c4b0201fa84"
+        },
+        {
+          "second": 37,
+          "hash": "MD5=c57b65078b869fc724a44f51aec8655a"
+        },
+        {
+          "second": 49,
+          "hash": "MD5=9fdcb30102d1f34b0f47e9059e86a963"
+        },
+        {
+          "second": 60,
+          "hash": "MD5=a4cf3b0869ba523f90e7048bfe9854a9"
+        },
+        {
+          "second": 68,
+          "hash": "MD5=0cb23de4a0fc9ef357f5dfe10865881c"
+        }
+      ]
+    }
+  ],
+  "contactSheet": "demo/proofs/step-6/contact-sheet.png"
+}

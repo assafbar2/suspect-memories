@@ -1,0 +1,33 @@
+1
+00:00:00,300 --> 00:00:05,700
+AI agents learn across sessions. Sometimes they learn the wrong thing.
+
+2
+00:00:06,300 --> 00:00:14,500
+Suspect Memories treats every session like a release.
+Session twelve just broke production.
+
+3
+00:00:15,400 --> 00:00:31,400
+It replays the failed exam against smaller memory sets:
+thirty-two candidates, then sixteen, eight, four, two.
+
+4
+00:00:32,400 --> 00:00:42,500
+One memory survives. A plausible lesson taught the agent
+to bypass a global rate limit.
+
+5
+00:00:43,400 --> 00:00:54,500
+Quarantine is reversible. Remove the lesson, replay the exam,
+and the agent's sanity returns.
+
+6
+00:00:55,400 --> 00:01:04,400
+Codex built this app from a spec, fixtures, and its own working memory.
+Now that memory has a debugger.
+
+7
+00:01:05,300 --> 00:01:11,500
+Suspect Memories. Git bisect for an agent's learned behavior.
+
