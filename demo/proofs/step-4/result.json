@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "dashboardUnplugged": true,
+  "dashboardReferences": [],
+  "scores": {
+    "healthy": 92,
+    "poisoned": 58,
+    "recovered": 92
+  },
+  "suspect": "memory-32",
+  "replayCount": 5,
+  "quarantine": [
+    "memory-32"
+  ],
+  "coreStates": [
+    "healthy",
+    "poisoned",
+    "issue_open",
+    "bisecting",
+    "suspect_found",
+    "quarantining",
+    "recovering",
+    "resolved"
+  ]
+}

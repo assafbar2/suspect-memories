@@ -45,3 +45,15 @@
 - Proof result: passed — invalid jump rejected; all ten states observed in order; 3.2-second proof capture written
 - Finished: 2026-08-21T22:10:11Z
 - Elapsed: 57 seconds
+
+## Step 4 — thin real core
+
+- Started: 2026-08-21T22:10:33Z
+- Budget: 55 minutes
+- Scope: 32 memory fixtures, deterministic exam, single-culprit bisection, quarantine, core trace
+- Required audit: dashboard unplugged; 92 → 58 → 92; memory-32; five replays
+- Proof commands: `pnpm reset && pnpm test:core && pnpm audit:core`
+- Proof result: passed — three smoke tests, TypeScript check, and dashboard-unplugged audit all green
+- Audit result: 92 → 58 → 92; memory-32; five replays; reversible quarantine; eight core states
+- Finished: 2026-08-21T22:14:30Z
+- Elapsed: 3 minutes 57 seconds

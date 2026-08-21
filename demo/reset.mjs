@@ -18,7 +18,7 @@ await rm(stateRoot, { recursive: true, force: true });
 await mkdir(resolve(isolatedHome, "memory"), { recursive: true });
 await mkdir(stateRoot, { recursive: true });
 await cp(
-  resolve(repositoryRoot, "fixtures/sanitized-memories"),
+  resolve(repositoryRoot, "fixtures/memories"),
   resolve(isolatedHome, "memory"),
   { recursive: true },
 );
@@ -36,4 +36,3 @@ console.log(
     quarantine: "demo/state/quarantine.json",
   }),
 );
-

@@ -11,11 +11,16 @@
     "dev": "vite --config packages/dashboard/vite.config.ts",
     "build": "vite build --config packages/dashboard/vite.config.ts",
     "reset": "node demo/reset.mjs",
+    "core:trace": "tsx packages/core/src/cli.ts trace",
+    "audit:core": "node demo/proofs/step-4/core-audit.mjs",
+    "test:core": "tsx --test packages/core/test/core.smoke.test.ts",
     "proof:dashboard": "node demo/proofs/step-2/capture-states.mjs",
     "proof:rig": "node demo/proofs/step-3/verify-rig.mjs"
   },
   "devDependencies": {
+    "@types/node": "26.2.0",
     "playwright": "1.62.1",
+    "tsx": "4.23.12",
     "typescript": "7.0.2",
     "vite": "8.2.2"
   }
