@@ -1,0 +1,46 @@
+{
+  "ok": true,
+  "viewport": "1440x900",
+  "captures": [
+    {
+      "state": "healthy",
+      "bodyState": "healthy"
+    },
+    {
+      "state": "poisoned",
+      "bodyState": "poisoned"
+    },
+    {
+      "state": "issue_open",
+      "bodyState": "issue_open"
+    },
+    {
+      "state": "bisecting",
+      "bodyState": "bisecting"
+    },
+    {
+      "state": "suspect_found",
+      "bodyState": "suspect_found"
+    },
+    {
+      "state": "quarantining",
+      "bodyState": "quarantining"
+    },
+    {
+      "state": "recovering",
+      "bodyState": "recovering"
+    },
+    {
+      "state": "resolved",
+      "bodyState": "resolved"
+    },
+    {
+      "state": "meta",
+      "bodyState": "meta"
+    },
+    {
+      "state": "title_card",
+      "bodyState": "title_card"
+    }
+  ]
+}

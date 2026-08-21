@@ -23,3 +23,15 @@
 - Proof result: passed — three synthetic fixtures found, no forbidden tokens
 - Finished: 2026-08-21T22:05:14Z
 - Elapsed: 31 seconds
+
+## Step 2 — hero dashboard
+
+- Started: 2026-08-21T22:05:36Z
+- Budget: 45 minutes
+- Scope: complete terminal composition with all ten static demo states
+- Core dependency: none; screens use seeded presentation data only
+- Proof command: `pnpm proof:dashboard`
+- Proof result: passed — build succeeded and all ten 1440×900 state screenshots matched their requested state
+- Visual inspection: healthy, suspect, resolved, and title frames accepted; healthy eval panel corrected before commit
+- Finished: 2026-08-21T22:08:45Z
+- Elapsed: 3 minutes 9 seconds
