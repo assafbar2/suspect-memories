@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "browserChannel": "chrome",
+  "headless": false,
+  "blockedRequests": [],
+  "durationSeconds": 72,
+  "video": {
+    "codec": "h264",
+    "width": 1440,
+    "height": 900
+  },
+  "audio": {
+    "codec": "aac",
+    "sampleRate": 48000,
+    "channels": 2
+  },
+  "narration": {
+    "provider": "openrouter",
+    "model": "microsoft/mai-voice-2",
+    "voice": "en-US-Harper:MAI-Voice-2",
+    "cachedBeforeOfflineRender": true
+  },
+  "output": "demo/browser-walkthrough.mp4"
+}

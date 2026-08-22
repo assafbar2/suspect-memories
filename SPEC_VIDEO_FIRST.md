@@ -44,13 +44,15 @@ learn something wrong and carry that mistake into future work. Suspect Memories
 treats every session as a release, measures behavioral health, identifies the
 memory associated with a regression, quarantines it, and demonstrates recovery.
 
-This is a Codex-only story:
+This is a Codex-centered product story:
 
 - Codex builds the project.
 - A Codex-powered toy agent is the patient.
 - Codex-style memory files are the state being debugged.
-- OpenAI tooling provides narration if available.
-- No other AI vendor appears in the product, code, README, or video.
+- No non-Codex model participates in memory generation, evaluation, bisection,
+  quarantine, recovery, or final rendering.
+- OpenRouter TTS is build-time narration tooling only. It generates a cached
+  voice track once; the submitted render remains fully offline.
 
 Core loop:
 
@@ -274,8 +276,8 @@ The meta-moment is included only if it can be made safe and polished within
 8. Produce `demo/video.mp4` and exit successfully.
 
 The final render must not depend on live model responses or external network
-latency. TTS may be generated earlier and cached. If OpenAI TTS is unavailable,
-use macOS `say` and continue.
+latency. Natural narration may be generated earlier through OpenRouter and
+cached. If that cache is unavailable, use macOS `say` and continue.
 
 ### Shot plan: 60–75 seconds
 

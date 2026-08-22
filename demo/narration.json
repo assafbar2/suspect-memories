@@ -2,10 +2,10 @@
   {
     "start": 0.3,
     "end": 5.7,
-    "text": "AI agents learn across sessions. Sometimes they learn the wrong thing."
+    "text": "Git finds the commit that broke production. Suspect Memories finds the memory that broke your agent."
   },
   {
-    "start": 6.3,
+    "start": 6.5,
     "end": 14.5,
     "text": "Suspect Memories treats every session like a release. Session twelve just broke production."
   },
@@ -27,7 +27,7 @@
   {
     "start": 55.4,
     "end": 64.4,
-    "text": "Codex built this app from a spec, fixtures, and its own working memory. Now that memory has a debugger."
+    "text": "Codex built this app. These sanitized fixtures show how an agent's working memory could be debugged."
   },
   {
     "start": 65.3,
@@ -35,4 +35,3 @@
     "text": "Suspect Memories. Git bisect for an agent's learned behavior."
   }
 ]
-

@@ -1,9 +1,10 @@
 1
 00:00:00,300 --> 00:00:05,700
-AI agents learn across sessions. Sometimes they learn the wrong thing.
+Git finds the commit that broke production.
+Suspect Memories finds the memory that broke your agent.
 
 2
-00:00:06,300 --> 00:00:14,500
+00:00:06,500 --> 00:00:14,500
 Suspect Memories treats every session like a release.
 Session twelve just broke production.
 
@@ -24,10 +25,9 @@ and the agent's sanity returns.
 
 6
 00:00:55,400 --> 00:01:04,400
-Codex built this app from a spec, fixtures, and its own working memory.
-Now that memory has a debugger.
+Codex built this app. These sanitized fixtures show how an agent's
+working memory could be debugged.
 
 7
 00:01:05,300 --> 00:01:11,500
 Suspect Memories. Git bisect for an agent's learned behavior.
-

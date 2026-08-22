@@ -85,3 +85,26 @@
 - Privacy scan: no API keys, user home paths, or private data found in fixtures, narration, captions, logs, or README
 - Finished: 2026-08-21T22:38:23Z
 - Elapsed: 20 minutes 11 seconds
+
+## Post-review polish — brand, safety, and reproducibility
+
+- Finished: 2026-08-22T07:10:02Z
+- Opening: moved the Git-bisect analogy into the first six seconds
+- Honesty: rewrote the meta beat to identify sanitized fixtures explicitly
+- Safety: escaped trace-derived memory text and added an executable-markup proof
+- Legibility: added focused hunt and suspect-reveal compositions
+- State clarity: removed double candidate highlighting and corrected recovery copy/release state
+- Audio: two-pass normalized to -15.8 LUFS / -1.5 dBTP at 48 kHz stereo
+- Distribution: made `demo/video.mp4` trackable and linked it from the README hero
+- Setup: documented macOS, ffmpeg, and Playwright prerequisites
+- Verification: core tests, unplugged audit, integration rehearsals, two offline renders, visual similarity, privacy scan, and muted 1× playback all passed
+
+## Final submission pass — visible browser and natural voice
+
+- Finished: 2026-08-22T20:54:19Z
+- Narration: generated and cached through OpenRouter using Microsoft MAI-Voice-2, Harper US, speed 1.12
+- Offline boundary: final render removes OpenAI, Anthropic, and OpenRouter credentials before capture
+- Browser proof: drove the full state machine in visible installed Google Chrome (`headless: false`) and recorded `demo/browser-walkthrough.mp4`
+- Judge docs: rewrote README to a 345-word, two-minute scan with video links, real-proof bullets, four-command run path, and explicit limitations
+- Consistency: removed the stale “no other AI vendor” claim and documented narration as build-time tooling only
+- Verification: core, XSS boundary, integration, human-voice render, visible-Chrome recording, audio normalization, muted playback, and link checks passed

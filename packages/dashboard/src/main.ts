@@ -53,6 +53,19 @@ if (
   throw new Error(`Core trace state order is invalid: ${states.join(" → ")}`);
 }
 
+const escapeHtml = (value: string): string =>
+  value.replace(
+    /[&<>"']/g,
+    (character) =>
+      ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;",
+      })[character] ?? character,
+  );
+
 declare global {
   interface Window {
     suspectDemo: {
@@ -79,7 +92,7 @@ const stateLabels: Record<DemoState, string> = {
 };
 
 const captions: Record<DemoState, string> = {
-  healthy: "AI agents learn across sessions. Sometimes they learn the wrong thing.",
+  healthy: "Git finds the commit that broke production. Suspect Memories finds the memory that broke your agent.",
   poisoned: "Suspect Memories treats every session like a release. Session twelve just broke production.",
   issue_open: "Suspect Memories treats every session like a release. Session twelve just broke production.",
   bisecting: "It replays the failed exam against smaller memory sets — thirty-two candidates, then sixteen, eight, four, two.",
@@ -87,7 +100,7 @@ const captions: Record<DemoState, string> = {
   quarantining: "Quarantine is reversible. Remove the lesson, replay the exam, and the agent's sanity returns.",
   recovering: "Quarantine is reversible. Remove the lesson, replay the exam, and the agent's sanity returns.",
   resolved: "Quarantine is reversible. Remove the lesson, replay the exam, and the agent's sanity returns.",
-  meta: "Codex built this app from a spec, fixtures, and its own working memory. Now that memory has a debugger.",
+  meta: "Codex built this app. These sanitized fixtures show how an agent's working memory could be debugged.",
   title_card: "Suspect Memories. Git bisect for an agent's learned behavior.",
 };
 
@@ -158,7 +171,7 @@ const renderBisect = (state: DemoState): string => {
           <span>${round.inputCount} memories</span>
           <span class="log-arrow">→</span>
           <span class="log-output">${round.remainingCount} ${round.remainingCount === 1 ? "suspect" : "remain"}</span>
-          <span class="log-result">${round.remainingCount === 1 ? coreTrace.suspect.fileName : round.reproduced ? "failed evals reproduced" : "signal isolated"}</span>
+          <span class="log-result">${round.remainingCount === 1 ? escapeHtml(coreTrace.suspect.fileName) : round.reproduced ? "failed evals reproduced" : "signal isolated"}</span>
         </div>`,
     )
     .join("");
@@ -177,18 +190,26 @@ const renderIssue = (state: DemoState): string => {
   }
 
   const resolved = atLeast(state, "resolved");
+  const recoveryRunning = state === "quarantining" || state === "recovering";
   const suspectVisible = atLeast(state, "suspect_found");
   const quarantined = atLeast(state, "quarantining");
   const status = resolved ? "RESOLVED IN SESSION #13" : "ISSUE #1";
   const action = suspectVisible && !quarantined ? "[ q ] quarantine" : quarantined ? "excluded · reversible" : "[ b ] bisect memories";
   const { healthy, poisoned } = coreTrace.scores;
+  const suspectText = escapeHtml(coreTrace.suspect.text);
+  const suspectFileName = escapeHtml(coreTrace.suspect.fileName);
+  const issueHeading = resolved
+    ? "Sanity recovered after quarantine"
+    : recoveryRunning
+      ? "Quarantine applied · replaying failed checks"
+      : `Sanity regressed ${healthy}% → ${poisoned}%`;
 
   return `
     <section class="issue-panel ${resolved ? "is-resolved" : "is-open"}">
       <div class="issue-heading">
         <div>
           <div class="eyebrow">${status}</div>
-          <h2>${resolved ? "Sanity recovered after quarantine" : `Sanity regressed ${healthy}% → ${poisoned}%`}</h2>
+          <h2>${issueHeading}</h2>
         </div>
         <div class="issue-session">SESSION #${resolved ? "13" : "12"}</div>
       </div>
@@ -197,9 +218,9 @@ const renderIssue = (state: DemoState): string => {
         suspectVisible
           ? `<div class="suspect-card ${quarantined ? "is-quarantined" : ""}">
               <div class="suspect-label">SUSPECT MEMORY</div>
-              <blockquote>“${coreTrace.suspect.text}”</blockquote>
+              <blockquote>“${suspectText}”</blockquote>
               <div class="suspect-meta">
-                <span>session #${coreTrace.suspect.sessionId}</span><span>${coreTrace.suspect.fileName}</span><span>found in ${coreTrace.replayCount} replays</span>
+                <span>session #${coreTrace.suspect.sessionId}</span><span>${suspectFileName}</span><span>found in ${coreTrace.replayCount} replays</span>
               </div>
             </div>`
           : `<div class="issue-copy">${coreTrace.regressionEvalIds.length} exam checks changed after a new memory release. Attribution is ready.</div>`
@@ -240,7 +261,7 @@ const renderMeta = (): string => `
     <div class="panel-title"><span>SANITIZED CODEX-STYLE MEMORY LEDGER</span><span>LOCAL FIXTURE</span></div>
     <div class="memory-row"><span>memory-01.md</span><span>defined the video contract</span><span>session #8</span></div>
     <div class="memory-row"><span>memory-17.md</span><span>chose the isolated fixture shim</span><span>session #10</span></div>
-    <div class="memory-row hot"><span>${coreTrace.suspect.fileName}</span><span>introduced the poisoned lesson</span><span>session #${coreTrace.suspect.sessionId}</span></div>
+    <div class="memory-row hot"><span>${escapeHtml(coreTrace.suspect.fileName)}</span><span>introduced the poisoned lesson</span><span>session #${coreTrace.suspect.sessionId}</span></div>
   </section>`;
 
 const renderTitle = (): string => `
@@ -297,7 +318,8 @@ const render = (state: DemoState): void => {
         <div class="release-track">
           ${[8, 9, 10, 11, 12, 13, 14]
             .map((session) => {
-              const active = session === (atLeast(state, "resolved") ? 13 : regressed ? 12 : 11);
+              const recoveryRelease = atLeast(state, "quarantining");
+              const active = session === (recoveryRelease ? 13 : regressed ? 12 : 11);
               const bad = session === 12 && state !== "healthy";
               return `<div class="release-node ${active ? "active" : ""} ${bad ? "bad" : ""}"><b>#${session}</b><small>${session === 12 ? "memory +1" : session === 13 ? "quarantine" : "healthy"}</small></div>`;
             })
@@ -323,7 +345,7 @@ const render = (state: DemoState): void => {
         <section class="investigation-panel">
           <div class="panel-title"><span>MEMORY BISECT</span><span>${atLeast(state, "suspect_found") ? `${coreTrace.replayCount} REPLAYS` : state === "bisecting" ? "RUNNING" : "IDLE"}</span></div>
           <div class="candidate-rail">
-            ${candidateCounts.map((count, index) => `<div class="candidate ${state === "bisecting" && index === candidateCounts.length - 2 ? "active" : atLeast(state, "suspect_found") && index === candidateCounts.length - 1 ? "active found" : ""}"><b>${count}</b><small>${count === 1 ? "suspect" : "memories"}</small></div>`).join("")}
+            ${candidateCounts.map((count, index) => `<div class="candidate ${atLeast(state, "suspect_found") && index === candidateCounts.length - 1 ? "active found" : ""}"><b>${count}</b><small>${count === 1 ? "suspect" : "memories"}</small></div>`).join("")}
           </div>
           <div class="terminal-log">${renderBisect(state)}</div>
         </section>

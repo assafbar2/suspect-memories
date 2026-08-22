@@ -68,8 +68,26 @@ try {
     rehearsals.push({ pass, states, observed, traceMatchesDisk: JSON.stringify(browserTrace) === JSON.stringify(expectedTrace) });
   }
 
+  await page.goto("http://127.0.0.1:4173/?state=healthy", { waitUntil: "networkidle" });
+  const maliciousMemory = '<img src=x onerror="window.__memoryMarkupExecuted=true">';
+  await page.evaluate((value) => {
+    window.suspectDemo.getTrace().suspect.text = value;
+    window.suspectDemo.getTrace().suspect.fileName = "<script>unsafe</script>.md";
+  }, maliciousMemory);
+  for (const state of expectedTrace.events.map((event) => event.state).slice(1, 5)) {
+    await page.evaluate((next) => window.suspectDemo.transition(next), state);
+  }
+  const memoryMarkupEscaped = await page.evaluate((expectedText) => ({
+    textPreserved: document.querySelector(".suspect-card blockquote")?.textContent?.includes(expectedText) ?? false,
+    injectedElementCount: document.querySelectorAll(".suspect-card img, .suspect-card script").length,
+    executed: Boolean(window.__memoryMarkupExecuted),
+  }), maliciousMemory);
+
   const ok =
     forbiddenSeededResults.length === 0 &&
+    memoryMarkupEscaped.textPreserved &&
+    memoryMarkupEscaped.injectedElementCount === 0 &&
+    !memoryMarkupEscaped.executed &&
     rehearsals.every(
       (rehearsal) =>
         rehearsal.traceMatchesDisk &&
@@ -81,6 +99,7 @@ try {
     scores: expectedTrace.scores,
     suspect: expectedTrace.suspect.id,
     replayCount: expectedTrace.replayCount,
+    memoryMarkupEscaped,
     rehearsals,
   };
   writeFileSync(new URL("result.json", import.meta.url), `${JSON.stringify(result, null, 2)}\n`);
@@ -90,4 +109,3 @@ try {
   await browser?.close();
   server.kill("SIGTERM");
 }
-

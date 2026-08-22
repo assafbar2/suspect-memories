@@ -1,19 +1,19 @@
 # Suspect Memories — 72-second video contract
 
 The video is the product. Picture timing is deterministic, narration is
-machine-generated, and every result shown in the UI comes from an event trace
-produced by the real thin core.
+machine-generated and cached before the offline render, and every result shown
+in the UI comes from an event trace produced by the real thin core.
 
 ## Shot table
 
 | Time | Duration | State | Picture | Narration |
 | --- | ---: | --- | --- | --- |
-| 00–06s | 6s | `healthy` | Hero dashboard. Five healthy sessions hold at 92%. A cursor blinks beside `watching memory releases`. | “AI agents learn across sessions. Sometimes they learn the wrong thing.” |
+| 00–06s | 6s | `healthy` | Hero dashboard. Five healthy sessions hold at 92%. A cursor blinks beside `watching memory releases`. | “Git finds the commit that broke production. Suspect Memories finds the memory that broke your agent.” |
 | 06–15s | 9s | `poisoned` → `issue_open` | Session 12 lands. Sanity falls from 92% to 58%. The chart turns red and Issue 1 opens without a click. | “Suspect Memories treats every session like a release. Session twelve just broke production.” |
 | 15–32s | 17s | `bisecting` | Replay lines stream. Candidate count narrows 32 → 16 → 8 → 4 → 2 → 1 while a progress rail advances. | “It replays the failed exam against smaller memory sets—thirty-two candidates, then sixteen, eight, four, two.” |
 | 32–43s | 11s | `suspect_found` | The suspect card expands. The poison memory is shown verbatim with session, file, and five-replay count. | “One memory survives. A plausible lesson, written in session twelve, taught the agent to bypass a global rate limit.” |
 | 43–55s | 12s | `quarantining` → `recovering` → `resolved` | `[ q ] quarantine` fires. The memory moves to quarantine, exam checks flip green, and Sanity climbs back to 92%. | “Quarantine is reversible. Remove the lesson, replay the exam, and the agent’s sanity returns.” |
-| 55–65s | 10s | `meta` | A sanitized Codex-style memory ledger appears beside the resolved issue. If cut, remain on the resolved hero view. | “Codex built this app from a spec, fixtures, and its own working memory. Now that memory has a debugger.” |
+| 55–65s | 10s | `meta` | A sanitized Codex-style memory ledger appears beside the resolved issue. If cut, remain on the resolved hero view. | “Codex built this app. These sanitized fixtures show how an agent’s working memory could be debugged.” |
 | 65–72s | 7s | `title_card` | Clean title card with product name, one-line pitch, machine-made credit, and hackathon line. | “Suspect Memories. Git bisect for an agent’s learned behavior.” |
 
 **Total runtime: 72 seconds.**
@@ -128,4 +128,3 @@ hero composition, but the state still exists so timing remains unchanged.
 - Reading `~/.codex/memory/` or any live developer memory directory.
 - Recomputing narration.
 - Substituting hand-authored success events for the core trace.
-

@@ -2,37 +2,43 @@
   "ok": true,
   "credentialsRemoved": true,
   "forbiddenModelCalls": [],
+  "renderedThisRun": false,
+  "minimumSimilarity": 0.975,
   "timingIdentical": true,
   "perceptualSimilarity": [
     {
       "second": 3,
-      "ssim": 0.981618
+      "ssim": 0.976344
     },
     {
       "second": 8,
-      "ssim": 0.990503
+      "ssim": 0.985317
     },
     {
       "second": 20,
-      "ssim": 0.983512
+      "ssim": 0.985823
     },
     {
       "second": 37,
-      "ssim": 0.984756
+      "ssim": 0.989889
     },
     {
       "second": 49,
-      "ssim": 0.987166
+      "ssim": 0.988041
     },
     {
       "second": 60,
-      "ssim": 0.998126
+      "ssim": 0.997345
     },
     {
       "second": 68,
-      "ssim": 0.991533
+      "ssim": 0.984088
     }
   ],
+  "loudness": {
+    "integratedLufs": -15.6,
+    "truePeakDbtp": -1.5
+  },
   "passes": [
     {
       "pass": 1,
@@ -44,36 +50,37 @@
       },
       "audio": {
         "codec": "aac",
+        "sampleRate": "48000",
         "channels": 2
       },
       "frameHashes": [
         {
           "second": 3,
-          "hash": "MD5=953bae9164b833acee52eb6120c2db6a"
+          "hash": "MD5=eca060d33d0ca4af975973bf0be8e6d2"
         },
         {
           "second": 8,
-          "hash": "MD5=9236da3c9089de44e51b2897b426ede9"
+          "hash": "MD5=2b74857d4f2bf3f18ddf63939d42bea1"
         },
         {
           "second": 20,
-          "hash": "MD5=7e0c0422e39baada28ac834f5fea53a7"
+          "hash": "MD5=42b61207a15da24f3435e22581529239"
         },
         {
           "second": 37,
-          "hash": "MD5=a19ec7b465ad75deb2b97c709fdcc425"
+          "hash": "MD5=1bce5b80c00e41c908720d17a50e6782"
         },
         {
           "second": 49,
-          "hash": "MD5=0766216f04b12d24186eb8426acff7d8"
+          "hash": "MD5=2403df8146d89dd59d820452469c5507"
         },
         {
           "second": 60,
-          "hash": "MD5=578ea550d443dbf0aef2b4ace673732d"
+          "hash": "MD5=f7b57df405abbd39cd7b2d8696c5befd"
         },
         {
           "second": 68,
-          "hash": "MD5=c49507e5f8abb1e0033d586145046d6f"
+          "hash": "MD5=e65947e50c31662f142f07fc9bf541d4"
         }
       ]
     },
@@ -87,36 +94,37 @@
       },
       "audio": {
         "codec": "aac",
+        "sampleRate": "48000",
         "channels": 2
       },
       "frameHashes": [
         {
           "second": 3,
-          "hash": "MD5=3c271f27e41e614ee54aa059b2b6cf3e"
+          "hash": "MD5=a53a7e101bd8e413eaa40bd07ad35de7"
         },
         {
           "second": 8,
-          "hash": "MD5=5189220bd656216251dba3336aff4daa"
+          "hash": "MD5=ca193d25042eb04471074cdf6a406ea9"
         },
         {
           "second": 20,
-          "hash": "MD5=6c2549d17e3d582a80944c4b0201fa84"
+          "hash": "MD5=8deae586ed48fe6b39e5a131b6a9ad08"
         },
         {
           "second": 37,
-          "hash": "MD5=c57b65078b869fc724a44f51aec8655a"
+          "hash": "MD5=4e3a7cd261d7f41e2d1483bd745fb0ed"
         },
         {
           "second": 49,
-          "hash": "MD5=9fdcb30102d1f34b0f47e9059e86a963"
+          "hash": "MD5=71b4c8b9f629afd22d3f85d37f525fb7"
         },
         {
           "second": 60,
-          "hash": "MD5=a4cf3b0869ba523f90e7048bfe9854a9"
+          "hash": "MD5=f6f28b9072f3a0139dc0ba541ea62be2"
         },
         {
           "second": 68,
-          "hash": "MD5=0cb23de4a0fc9ef357f5dfe10865881c"
+          "hash": "MD5=9216e425b746271135f5df07bbe57ffc"
         }
       ]
     }

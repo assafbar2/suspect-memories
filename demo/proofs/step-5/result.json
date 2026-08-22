@@ -8,6 +8,11 @@
   },
   "suspect": "memory-32",
   "replayCount": 5,
+  "memoryMarkupEscaped": {
+    "textPreserved": true,
+    "injectedElementCount": 0,
+    "executed": false
+  },
   "rehearsals": [
     {
       "pass": 1,

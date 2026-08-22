@@ -9,8 +9,11 @@
   },
   "scripts": {
     "dev": "vite --config packages/dashboard/vite.config.ts",
+    "setup": "playwright install chromium",
     "demo": "pnpm core:trace && vite --config packages/dashboard/vite.config.ts",
-    "video": "DEMO_OFFLINE=1 node demo/render-video.mjs",
+    "voice:openrouter": "node demo/generate-narration.mjs openrouter",
+    "browser:record": "env -u OPENAI_API_KEY -u ANTHROPIC_API_KEY -u OPENROUTER_API_KEY DEMO_OFFLINE=1 DEMO_BROWSER_CHANNEL=chrome DEMO_HEADLESS=0 DEMO_OUTPUT=browser-walkthrough.mp4 node demo/render-video.mjs",
+    "video": "env -u OPENAI_API_KEY -u ANTHROPIC_API_KEY -u OPENROUTER_API_KEY DEMO_OFFLINE=1 node demo/render-video.mjs",
     "build": "vite build --config packages/dashboard/vite.config.ts",
     "reset": "node demo/reset.mjs",
     "core:trace": "tsx packages/core/src/cli.ts trace",

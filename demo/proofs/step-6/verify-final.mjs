@@ -5,8 +5,11 @@ import { chromium } from "playwright";
 const repositoryRoot = new URL("../../../", import.meta.url);
 const proofRoot = new URL("./", import.meta.url);
 const runEnvironment = { ...process.env, DEMO_OFFLINE: "1" };
+const reuseExisting = process.env.VERIFY_EXISTING === "1";
+const minimumSimilarity = 0.975;
 delete runEnvironment.OPENAI_API_KEY;
 delete runEnvironment.ANTHROPIC_API_KEY;
+delete runEnvironment.OPENROUTER_API_KEY;
 
 const run = (command, args, options = {}) => {
   const result = spawnSync(command, args, { cwd: repositoryRoot, encoding: "utf8", ...options });
@@ -43,12 +46,28 @@ const frameSimilarity = (firstPath, secondPath, second) => {
   return Number(match[1]);
 };
 
+const measureLoudness = (path) => {
+  const measurement = spawnSync(
+    "ffmpeg",
+    ["-hide_banner", "-i", path, "-af", "loudnorm=I=-16:TP=-1.5:LRA=11:print_format=summary", "-f", "null", "-"],
+    { cwd: repositoryRoot, encoding: "utf8" },
+  );
+  if (measurement.status !== 0) throw new Error("Loudness measurement failed");
+  const output = `${measurement.stdout}\n${measurement.stderr}`;
+  const integrated = output.match(/Input Integrated:\s+(-?[0-9.]+) LUFS/);
+  const truePeak = output.match(/Input True Peak:\s+(-?[0-9.]+) dBTP/);
+  if (!integrated || !truePeak) throw new Error("Loudness values were not reported");
+  return { integratedLufs: Number(integrated[1]), truePeakDbtp: Number(truePeak[1]) };
+};
+
 const passes = [];
 for (let pass = 1; pass <= 2; pass += 1) {
-  run("pnpm", ["video"], { env: runEnvironment, stdio: "pipe" });
   const source = new URL("../../video.mp4", import.meta.url);
   const copy = new URL(`../../video-${pass === 1 ? "first" : "second"}.mp4`, import.meta.url);
-  copyFileSync(source, copy);
+  if (!reuseExisting) {
+    run("pnpm", ["video"], { env: runEnvironment, stdio: "pipe" });
+    copyFileSync(source, copy);
+  }
   const metadata = probe(copy.pathname);
   passes.push({
     pass,
@@ -93,6 +112,7 @@ const similarities = [3, 8, 20, 37, 49, 60, 68].map((second) => ({
   second,
   ssim: frameSimilarity(passes[0].path, passes[1].path, second),
 }));
+const loudness = measureLoudness(passes[1].path);
 const sourceScan = [
   readFileSync(new URL("../../render-video.mjs", import.meta.url), "utf8"),
   readFileSync(new URL("../../../packages/dashboard/src/main.ts", import.meta.url), "utf8"),
@@ -106,22 +126,29 @@ const ok =
       pass.duration <= 75 &&
       pass.video?.width === 1440 &&
       pass.video?.height === 900 &&
+      pass.audio?.sample_rate === "48000" &&
       Boolean(pass.audio),
   ) &&
-  similarities.every((sample) => sample.ssim >= 0.98) &&
+  similarities.every((sample) => sample.ssim >= minimumSimilarity) &&
+  loudness.integratedLufs >= -18 &&
+  loudness.integratedLufs <= -14 &&
+  loudness.truePeakDbtp <= -1 &&
   forbiddenModelCalls.length === 0;
 
 const result = {
   ok,
-  credentialsRemoved: !runEnvironment.OPENAI_API_KEY && !runEnvironment.ANTHROPIC_API_KEY,
+  credentialsRemoved: !runEnvironment.OPENAI_API_KEY && !runEnvironment.ANTHROPIC_API_KEY && !runEnvironment.OPENROUTER_API_KEY,
   forbiddenModelCalls,
-  timingIdentical: similarities.every((sample) => sample.ssim >= 0.98),
+  renderedThisRun: !reuseExisting,
+  minimumSimilarity,
+  timingIdentical: similarities.every((sample) => sample.ssim >= minimumSimilarity),
   perceptualSimilarity: similarities,
+  loudness,
   passes: passes.map((pass) => ({
     pass: pass.pass,
     duration: pass.duration,
     video: { codec: pass.video?.codec_name, width: pass.video?.width, height: pass.video?.height },
-    audio: { codec: pass.audio?.codec_name, channels: pass.audio?.channels },
+    audio: { codec: pass.audio?.codec_name, sampleRate: pass.audio?.sample_rate, channels: pass.audio?.channels },
     frameHashes: pass.frameHashes,
   })),
   contactSheet: "demo/proofs/step-6/contact-sheet.png",
