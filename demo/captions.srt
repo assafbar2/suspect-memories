@@ -25,8 +25,8 @@ and the agent's sanity returns.
 
 6
 00:00:55,400 --> 00:01:04,400
-Codex built this app. These sanitized fixtures show how an agent's
-working memory could be debugged.
+The evidence receipt comes from the same core trace:
+regression, suspect, quarantine, and recovery, verified.
 
 7
 00:01:05,300 --> 00:01:11,500

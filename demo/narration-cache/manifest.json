@@ -4,7 +4,7 @@
   "model": "microsoft/mai-voice-2",
   "voice": "en-US-Harper:MAI-Voice-2",
   "speed": 1.12,
-  "scriptHash": "1c87c0245072df15cb9f595cd7269e6c6325cfca3f06a1ec9191e90e001aaad7",
+  "scriptHash": "922efd04d264e6d173750058b71274943ffc6786af5ad9889d1db21f54714598",
   "files": [
     "line-01.mp3",
     "line-02.mp3",

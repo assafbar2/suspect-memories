@@ -25,6 +25,8 @@ memory lands → fixed exam falls 92% → 58% → issue opens
 - The standalone core genuinely identifies `memory-32` in five replays.
 - Quarantine genuinely excludes the memory and restores the score.
 - The dashboard reads the event trace produced by that core.
+- The evidence receipt displays scores, suspect provenance, affected evals,
+  quarantine, and source preservation directly from that trace.
 - The submitted video makes no model calls and attempts no external requests.
 
 Presentation timing is choreographed. The result is not.
@@ -79,8 +81,8 @@ Codex-style Markdown fixtures
 
 This is a deterministic, single-culprit hackathon prototype. It does not claim
 statistical confidence, interacting-memory attribution, production monitoring,
-or support for arbitrary memory providers. The Codex-style memories shown in
-the meta beat are explicitly sanitized fixtures, not captured personal memory.
+or support for arbitrary memory providers. All memories are explicitly
+sanitized fixtures, not captured personal memory.
 
 Built in one afternoon with Codex for the Greptile Fast Hackathon 2026.
 

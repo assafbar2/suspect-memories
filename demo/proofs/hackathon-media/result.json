@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "recordedAt": "2026-08-23T13:01:33-07:00",
+  "eventBranch": "hackathon-2026",
+  "traceVersion": 2,
+  "evidenceReceiptVisible": true,
+  "freshArtifacts": [
+    "demo/video.mp4",
+    "demo/browser-walkthrough.mp4",
+    "demo/hero.png",
+    "demo/proofs/step-2/meta.png",
+    "demo/proofs/step-6/contact-sheet.png",
+    "demo/proofs/browser/frame-60-receipt.png",
+    "demo/narration-cache/manifest.json"
+  ],
+  "voice": {
+    "provider": "openrouter",
+    "model": "microsoft/mai-voice-2",
+    "voice": "en-US-Harper:MAI-Voice-2",
+    "speed": 1.12,
+    "cachedBeforeOfflineRender": true
+  },
+  "video": {
+    "durationSeconds": 72,
+    "codec": "h264",
+    "width": 1440,
+    "height": 900,
+    "audioCodec": "aac",
+    "audioSampleRate": 48000,
+    "channels": 2,
+    "integratedLufs": -15.7,
+    "truePeakDbtp": -1.5,
+    "credentialsRemoved": true,
+    "externalRequests": 0,
+    "twoRenderTimingVerified": true,
+    "minimumSsim": 0.975
+  },
+  "browser": {
+    "channel": "chrome",
+    "headless": false,
+    "durationSeconds": 72,
+    "externalRequests": 0
+  },
+  "mutedPlayback": {
+    "ended": true,
+    "muted": true,
+    "playbackRate": 1,
+    "durationSeconds": 72
+  }
+}

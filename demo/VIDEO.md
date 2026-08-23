@@ -13,7 +13,7 @@ in the UI comes from an event trace produced by the real thin core.
 | 15–32s | 17s | `bisecting` | Replay lines stream. Candidate count narrows 32 → 16 → 8 → 4 → 2 → 1 while a progress rail advances. | “It replays the failed exam against smaller memory sets—thirty-two candidates, then sixteen, eight, four, two.” |
 | 32–43s | 11s | `suspect_found` | The suspect card expands. The poison memory is shown verbatim with session, file, and five-replay count. | “One memory survives. A plausible lesson, written in session twelve, taught the agent to bypass a global rate limit.” |
 | 43–55s | 12s | `quarantining` → `recovering` → `resolved` | `[ q ] quarantine` fires. The memory moves to quarantine, exam checks flip green, and Sanity climbs back to 92%. | “Quarantine is reversible. Remove the lesson, replay the exam, and the agent’s sanity returns.” |
-| 55–65s | 10s | `meta` | A sanitized Codex-style memory ledger appears beside the resolved issue. If cut, remain on the resolved hero view. | “Codex built this app. These sanitized fixtures show how an agent’s working memory could be debugged.” |
+| 55–65s | 10s | `meta` | A full-screen evidence receipt shows the score path, suspect provenance, affected evals, quarantine, and source preservation. | “The evidence receipt comes from the same core trace: regression, suspect, quarantine, and recovery, verified.” |
 | 65–72s | 7s | `title_card` | Clean title card with product name, one-line pitch, machine-made credit, and hackathon line. | “Suspect Memories. Git bisect for an agent’s learned behavior.” |
 
 **Total runtime: 72 seconds.**
@@ -71,9 +71,11 @@ in the UI comes from an event trace produced by the real thin core.
 
 ### `meta`
 
-- Show only sanitized fixture memories modeled after the build process.
-- Never read or render the developer’s live memory home.
-- If this state is cut, hold the `resolved` state for the same ten seconds.
+- Show the core-generated attribution evidence receipt.
+- Include the complete `92 → 58 → 92` score path.
+- Include suspect ID/file, source session, replay count, affected evals,
+  quarantine status, reversibility, and source-preserved confirmation.
+- Label the receipt as generated from the standalone core trace.
 
 ### `title_card`
 
@@ -119,7 +121,7 @@ hero composition, but the state still exists so timing remains unchanged.
 - Chart animation duration and terminal typing speed.
 - Camera framing and hold time.
 - Cached narration and caption placement.
-- The optional sanitized meta ledger.
+- The core-generated attribution evidence receipt.
 
 ### Forbidden during final render
 

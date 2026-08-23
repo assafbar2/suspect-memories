@@ -27,9 +27,9 @@ one validated transition at a time.
 5. **Quarantine and recovery — 35 seconds.** Advance through quarantining,
    recovering, and resolved. “The source file is preserved. The reversible
    overlay excludes it, the exam reruns, and Sanity returns to ninety-two.”
-6. **Meta and close — 25 seconds.** Advance to the sanitized ledger and title
-   card. “Codex built this project. The project demonstrates how learned state
-   can be debugged like a release.”
+6. **Evidence and close — 25 seconds.** Advance to the evidence receipt and
+   title card. “The same core trace proves the regression, suspect, quarantine,
+   and recovery. The presentation is choreographed; the evidence is not.”
 
 ## Q&A
 
@@ -42,4 +42,3 @@ one validated transition at a time.
 - **Does quarantine delete memory?** No. It writes a reversible exclusion list.
 - **Is this production-ready?** No. It is an honest single-culprit prototype
   designed to make the category legible in a hackathon video.
-

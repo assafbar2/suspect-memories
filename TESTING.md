@@ -129,7 +129,8 @@ Check these moments:
 - `suspect_found`: the large reveal shows `memory-32.md` and the poisoned text.
 - `recovering`: the heading says quarantine is applied and failed checks replay.
 - `resolved`: Sanity is 92% and the source memory remains preserved.
-- `meta`: the ledger is explicitly labeled sanitized and local.
+- `meta`: the evidence receipt shows 92 → 58 → 92, `memory-32`, session 12,
+  five replays, four affected evals, quarantined/reversible, and preserved.
 - `title_card`: the final product name and one-line pitch are readable.
 
 Stop the server with `Ctrl+C`.
@@ -183,8 +184,8 @@ Watch once with sound and once muted. Confirm:
 - The suspect reveal is the visual climax.
 - Recovery clearly follows quarantine.
 - Captions make the story understandable while muted.
-- The meta narration says the fixtures are sanitized; it does not claim they
-  are real captured memories.
+- The evidence narration states that the receipt comes from the same core
+  trace as the regression and recovery.
 
 ## 7. Inspect the video technically
 

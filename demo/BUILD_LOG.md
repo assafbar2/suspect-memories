@@ -150,3 +150,26 @@
 - Rehearsed: two full state-machine runs with exact disk-trace equality
 - Security: hostile memory and receipt markup rendered as inert text
 - Result: receipt matches the standalone core trace field for field
+
+## Hackathon phase 4 — fresh event media
+
+- Completed: 2026-08-23 1:01:33 PM PDT
+- Generated: new MAI-Voice-2 Harper narration from the updated event script
+- Captured: fresh dashboard screenshots including the evidence receipt
+- Rendered: fresh 72-second submission video with credentials removed
+- Recorded: fresh visible Google Chrome walkthrough with the receipt
+- Verified: two offline renders, minimum SSIM 0.975, -15.7 LUFS / -1.5 dBTP
+- Inspected: updated contact sheet and visible-Chrome receipt frame
+- Muted playback: completed at 1× through 72 seconds
+- PREWORK.md: intentionally excluded from event implementation commits
+
+## Hackathon final acceptance
+
+- Completed: 2026-08-23 1:01:33 PM PDT
+- Core: 3 tests pass; receipt scores and suspect evidence match
+- Audit: dashboard unplugged; trace version 2; receipt included
+- Integration: two rehearsals; field-for-field receipt equality; hostile markup inert
+- Video: H.264 1440×900, AAC 48 kHz stereo, credentials removed, no external requests
+- Browser: installed Google Chrome, visible run, `headless: false`, no external requests
+- Documentation: README, specification, test guide, demo script, video contract updated
+- Verdict: event branch ready for review; not merged into main
