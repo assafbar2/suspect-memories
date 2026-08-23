@@ -1,6 +1,8 @@
 # Suspect Memories
 
-**An AI agent learned the wrong thing. This finds the memory that did it.**
+**Find the memory that broke your agent.**
+
+Git bisect for learned state.
 
 [![Watch Suspect Memories](demo/hero.png)](demo/video.mp4)
 
@@ -76,6 +78,24 @@ Codex-style Markdown fixtures
           ▼
     core event trace ──► terminal dashboard ──► browser capture
 ```
+
+### The Memory Boundary
+
+The core does not depend on Markdown, a database, or any specific memory
+provider. It talks to a small `MemoryStore` contract:
+
+```text
+core → MemoryStore → provider adapter → memories + quarantine state
+```
+
+The current `FileMemoryStore` adapter reads isolated Markdown fixtures.
+`inject` converts a selected memory subset into replay context while leaving
+quarantined IDs out. Quarantine never edits or deletes the source memory; it
+writes to a separate JSON exclusion list.
+
+That boundary keeps the exam and bisection logic storage-independent, and it
+treats memory content as external input that must be escaped before reaching
+the dashboard.
 
 ## Honest Boundary
 

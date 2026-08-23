@@ -27,11 +27,11 @@
   {
     "start": 55.4,
     "end": 64.4,
-    "text": "The evidence receipt comes from the same core trace: regression, suspect, quarantine, and recovery, verified."
+    "text": "The evidence receipt shows the score fall and recover, the memory that caused it, and proof that quarantine fixed the agent without deleting the source."
   },
   {
     "start": 65.3,
     "end": 71.5,
-    "text": "Suspect Memories. Git bisect for an agent's learned behavior."
+    "text": "Suspect Memories finds the memory that broke your agent. Built with Codex at The Fast Hackathon."
   }
 ]

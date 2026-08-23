@@ -114,8 +114,8 @@ const captions: Record<DemoState, string> = {
   quarantining: "Quarantine is reversible. Remove the lesson, replay the exam, and the agent's sanity returns.",
   recovering: "Quarantine is reversible. Remove the lesson, replay the exam, and the agent's sanity returns.",
   resolved: "Quarantine is reversible. Remove the lesson, replay the exam, and the agent's sanity returns.",
-  meta: "The receipt closes the loop: one core trace proves the regression, the suspect, the quarantine, and the recovery.",
-  title_card: "Suspect Memories. Git bisect for an agent's learned behavior.",
+  meta: "The receipt shows the score fall and recover, the memory that caused it, and proof that quarantine fixed the agent without deleting the source.",
+  title_card: "Suspect Memories finds the memory that broke your agent. Built with Codex at The Fast Hackathon.",
 };
 
 const bisectEvent = coreTrace.events.find((event) => event.state === "bisecting");
@@ -323,9 +323,10 @@ const renderEvidenceReceipt = (): string => {
 const renderTitle = (): string => `
   <main class="title-screen">
     <div class="title-mark">SM<span>_</span></div>
-    <div class="title-kicker">RELEASE HEALTH FOR LEARNED STATE</div>
+    <div class="title-kicker">REGRESSION DEBUGGING FOR AI MEMORY</div>
     <h1>SUSPECT<br />MEMORIES</h1>
-    <p>Git bisect for an agent's learned behavior.</p>
+    <p>Find the memory that broke your agent.</p>
+    <div class="title-method">Git bisect for learned state.</div>
     <div class="title-rule"></div>
     <div class="title-credit">built, tested, and narrated by machines</div>
     <div class="title-event">THE FAST HACKATHON · Y COMBINATOR</div>

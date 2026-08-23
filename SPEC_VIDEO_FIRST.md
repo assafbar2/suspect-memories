@@ -298,7 +298,8 @@ Final title card:
 
 ```text
 SUSPECT MEMORIES
-Git bisect for an agent's learned behavior.
+Find the memory that broke your agent.
+Git bisect for learned state.
 
 built, tested, and narrated by machines
 The Fast Hackathon · Y Combinator

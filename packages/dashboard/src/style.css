@@ -256,6 +256,7 @@ body[data-state="meta"] .dashboard-grid > section:not(.evidence-receipt) { opaci
 .title-kicker { position: relative; color: var(--muted); font-size: 10px; letter-spacing: .32em; }
 .title-screen h1 { position: relative; margin: 15px 0 10px; color: var(--paper); font-size: clamp(64px, 8vw, 116px); line-height: .82; letter-spacing: -.09em; font-weight: 300; text-shadow: 0 0 30px rgba(109,255,154,.12); }
 .title-screen p { position: relative; color: var(--phosphor); font-size: 16px; }
+.title-method { position: relative; color: var(--muted); margin-top: 3px; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
 .title-rule { position: relative; width: 360px; height: 1px; margin: 22px 0; background: linear-gradient(90deg, transparent, var(--phosphor), transparent); }
 .title-credit, .title-event, .title-sponsor { position: relative; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }
 .title-credit { color: #89a793; }

@@ -1,5 +1,9 @@
 # Two-Minute Presentation
 
+The hackathon submission itself is video-only. `demo/video.mp4` is therefore
+the primary presentation and must stand on its own. The spoken format below is
+for an in-room demo, follow-up conversation, or Q&A.
+
 ## Recommended Format
 
 Do not speak over the demo. Introduce the problem, play the 72-second narrated
@@ -89,4 +93,3 @@ supporting noisy evals, interacting memories, and real memory providers.
 The event branch added the core-generated evidence receipt, browser/core field
 proof, hostile-markup coverage, focused receipt UI, fresh media, and full
 acceptance artifacts.
-

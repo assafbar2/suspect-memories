@@ -3,10 +3,11 @@
   "browserChannel": "chrome",
   "headless": false,
   "blockedRequests": [],
-  "recordedAt": "2026-08-23T13:23:16-07:00",
+  "recordedAt": "2026-08-23T14:16:31-07:00",
   "traceVersion": 2,
   "evidenceReceiptVisible": true,
   "eventBrandingVisible": true,
+  "purposeFirstTitleVisible": true,
   "durationSeconds": 72,
   "video": {
     "codec": "h264",

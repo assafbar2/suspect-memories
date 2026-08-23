@@ -1,10 +1,13 @@
 {
   "ok": true,
-  "recordedAt": "2026-08-23T13:23:16-07:00",
+  "recordedAt": "2026-08-23T14:16:31-07:00",
   "eventBranch": "hackathon-2026",
   "traceVersion": 2,
   "evidenceReceiptVisible": true,
   "eventBranding": "The Fast Hackathon at Y Combinator · hosted by Greptile · Stripe sponsor · August 2026",
+  "videoOnlySubmission": true,
+  "purposeFirstTitle": "Find the memory that broke your agent.",
+  "methodAnalogy": "Git bisect for learned state.",
   "freshArtifacts": [
     "demo/video.mp4",
     "demo/browser-walkthrough.mp4",
@@ -29,7 +32,7 @@
     "audioCodec": "aac",
     "audioSampleRate": 48000,
     "channels": 2,
-    "integratedLufs": -15.7,
+    "integratedLufs": -15.5,
     "truePeakDbtp": -1.5,
     "credentialsRemoved": true,
     "externalRequests": 0,

@@ -183,3 +183,17 @@
 - Added: `demo/PITCH.md` with a two-minute script, close, and likely Q&A
 - Rendered: fresh branded submission video and visible Chrome walkthrough
 - Verified: TypeScript build, dashboard screenshots, two offline renders, audio, timing, and muted playback
+
+## Hackathon phase 6 — video-only submission cut
+
+- Completed: 2026-08-23 2:16:31 PM PDT
+- Submission format: one standalone 72-second narrated video
+- Purpose title: “Find the memory that broke your agent.”
+- Method analogy: “Git bisect for learned state.”
+- README: added a plain-English memory-boundary explanation
+- Narration: rewrote the receipt and closing lines for natural speech
+- Presentation guide: changed to speak briefly, play the video, then close
+- Rendered: fresh submission video and visible Chrome backup
+- Verified: 72 seconds, H.264 1440×900, AAC 48 kHz stereo, -15.5 LUFS / -1.5 dBTP
+- Offline proof: credentials removed, no forbidden model calls, timing verified twice
+- Muted proof: complete at 1× playback
