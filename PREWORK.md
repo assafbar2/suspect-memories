@@ -1,8 +1,13 @@
 # Prework Disclosure
 
-Suspect Memories began as a private prototype before The Fast Hackathon. The
-prepared code was explicitly allowed. I built it with Codex using my authorized
-workplace access.
+Suspect Memories was conceived and built specifically as preparation for The
+Fast Hackathon. It was not an unrelated existing project or a generic side
+project later brought into the event. The goal of the prework was to arrive
+with a working prototype and use the official hackathon window for meaningful
+product improvements, proof, fresh media, and final delivery.
+
+The prepared code was explicitly allowed. I built it with Codex using my
+authorized workplace access.
 
 ## Event
 
@@ -20,6 +25,7 @@ workplace access.
 - Baseline commit: `a12530b`
 - Baseline tag: `pre-hackathon-prototype`
 - Repository visibility at the start: private
+- Purpose: deliberate preparation for this specific hackathon
 
 The prepared prototype included:
 
@@ -55,6 +61,7 @@ Event-time commits:
 - `dfdb396` — show the attribution evidence receipt
 - `567c452` — prove receipt values from the core trace
 - `012e396` — regenerate live submission media
+- `297db03` — clarify hackathon provenance and presentation
 
 ## Honest Boundary
 
@@ -64,4 +71,3 @@ Event-time commits:
 - Memories are synthetic and sanitized, not captured personal memory.
 - Presentation timing is choreographed; visible results come from the real
   core trace.
-
