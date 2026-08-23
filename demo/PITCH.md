@@ -1,50 +1,71 @@
 # Two-Minute Presentation
 
-## Script
+## Recommended Format
 
-AI agents now learn across sessions. That is useful—but it introduces a new
-failure mode: an agent can learn the wrong thing and keep carrying it forward.
+Do not speak over the demo. Introduce the problem, play the 72-second narrated
+video, then close with what is technically real.
 
-When normal software breaks, Git can help us find the commit that caused it.
-But when an agent's behavior gets worse, there is no equivalent answer to:
-**which memory broke the agent?**
+```text
+~25 seconds speaking
+→ 72-second video
+→ ~20 seconds speaking
+= roughly two minutes
+```
 
-That is Suspect Memories.
+## Opening — Say This
 
-It treats every agent session like a software release. After each session, the
-agent takes a fixed behavioral exam. We call the score Sanity.
+AI agents are starting to remember things across sessions. That is useful, but
+it creates a new failure mode: an agent can learn the wrong lesson and keep
+carrying it forward.
 
-Here the agent is healthy at 92 percent. Then session twelve writes one
-plausible but incorrect lesson: that rate limits can be bypassed by switching
-endpoints. The next exam falls to 58 percent, and Suspect Memories automatically
-opens an issue.
+With normal software, Git helps us identify the commit that caused a
+regression. But when an agent gets worse, there is no equivalent answer to:
+which memory broke the agent?
 
-The system then replays only the evals that changed, against smaller sets of
-memory. Thirty-two candidates become sixteen, eight, four, two, and finally one
-suspect: `memory-32`, written in session twelve.
+Suspect Memories is a debugger for that problem.
 
-Quarantine is reversible. We exclude that memory without deleting the source,
-rerun the exam, and Sanity returns to 92 percent.
+## Then Play the Video
 
-The new evidence receipt is important because it makes the attribution
-auditable in one view: healthy, regressed, recovered; the suspect file and
-session; five replays; four affected evals; quarantine applied; source memory
-preserved. Every value comes from the same standalone core trace—not from
-hardcoded presentation data.
+Play:
 
-The core, dashboard, natural narration, browser recording, captions, and final
-video are all generated and verified by the repository. The final render makes
-no model calls and no external browser requests.
+`demo/video.mp4`
 
-Suspect Memories is Git bisect for an agent's learned behavior: release health,
-attribution, and rollback for AI memory.
+Do not narrate over it. The video already contains natural narration and
+captions. Let the poison, hunt, reveal, recovery, and evidence receipt land on
+their own.
 
-Built with Codex at The Fast Hackathon at Y Combinator, hosted by Greptile, with
-Stripe as a sponsor—August 2026.
+## Closing — Say This
 
-## Optional Closing Line
+What you just saw is generated from the real core, not hardcoded demo results.
+The evidence receipt puts the complete story in one place: you can see the
+score fall and recover, the exact memory and session that caused it, the four
+checks it broke, and the five replays that narrowed it down. It also confirms
+that quarantine fixed the agent without deleting the source memory.
+
+The final render runs offline with no model credentials and no external browser
+requests.
+
+Suspect Memories gives agents release health, attribution, and a safe way to
+forget.
+
+Built with Codex at The Fast Hackathon at Y Combinator, hosted by Greptile,
+with Stripe as a sponsor—August 2026.
+
+## Optional Final Line
 
 Agents are starting to remember. They also need a way to forget safely.
+
+## If the Video Cannot Play
+
+Use the visible browser walkthrough and say this while advancing the states:
+
+1. “The agent is healthy at 92 percent.”
+2. “Session twelve teaches one plausible but incorrect lesson.”
+3. “The exam falls to 58 percent and an issue opens.”
+4. “Five replays narrow 32 memories to memory-32.”
+5. “Quarantine excludes it without deleting the source.”
+6. “The exam returns to 92 percent.”
+7. “The receipt proves the complete chain from regression to recovery.”
 
 ## Likely Questions
 
@@ -66,6 +87,6 @@ supporting noisy evals, interacting memories, and real memory providers.
 ### What was built during the hackathon?
 
 The event branch added the core-generated evidence receipt, browser/core field
-proof, hostile-markup coverage, focused receipt UI, and fresh narration,
-screenshots, videos, and acceptance artifacts.
+proof, hostile-markup coverage, focused receipt UI, fresh media, and full
+acceptance artifacts.
 

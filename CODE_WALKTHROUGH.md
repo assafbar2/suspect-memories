@@ -14,15 +14,46 @@ Read:
 The README states the promise. The exam defines what “healthy” means.
 `memory-32.md` is the single lesson that creates the regression.
 
-## 2. Understand the Memory Boundary
+## 2. Understand How Memories Enter the System
 
 Read `packages/core/src/memory-store.ts`.
+
+The “memory boundary” is simply the line between Suspect Memories and whatever
+system stores the agent's memories.
+
+The core should not need to know whether memories came from Markdown files, a
+database, or an API. It talks to a small `MemoryStore` contract instead:
+
+```text
+Suspect Memories core
+        │
+        ▼
+MemoryStore contract
+        │
+        ▼
+FileMemoryStore adapter
+        │
+        ├── isolated Markdown memories
+        └── quarantine.json
+```
+
+In this prototype, `FileMemoryStore` is the adapter. It reads synthetic
+Markdown memories from the isolated demo directory. Quarantine does not edit or
+delete those files; it writes an ID to a separate exclusion list. When context
+is built for a replay, quarantined IDs are left out.
+
+This separation matters for two reasons:
+
+1. The bisection and exam logic stay independent of the storage format.
+2. Memory content is treated as external input and escaped before reaching the
+   dashboard.
 
 Important functions:
 
 - `parseMemory` reads one Markdown memory and its provenance.
 - `FileMemoryStore.list` loads the ordered memory set.
-- `FileMemoryStore.inject` builds context while excluding quarantined IDs.
+- `FileMemoryStore.inject` is the boundary crossing: it converts selected,
+  non-quarantined memories into the context used by the exam.
 - `FileMemoryStore.quarantine` writes the reversible exclusion list.
 - `FileMemoryStore.reset` restores the clean state.
 
@@ -115,4 +146,3 @@ If you have only fifteen minutes, read:
 3. `packages/dashboard/src/main.ts` — search for `renderEvidenceReceipt`
 4. `demo/proofs/step-5/verify-integration.mjs`
 5. `demo/render-video.mjs`
-
