@@ -6,9 +6,24 @@ Git bisect for learned state.
 
 [![Watch Suspect Memories](demo/hero.png)](demo/video.mp4)
 
-**[▶ Watch the 75-second submission video](demo/video.mp4)**
+**[▶ Watch the deterministic 75-second submission render](demo/video.mp4)**
 
-**[▶ Watch the same flow recorded in visible Google Chrome](demo/browser-walkthrough.mp4)**
+**[▶ Watch the visible Google Chrome verification](demo/browser-walkthrough.mp4)**
+
+## Two Capture Paths. One Verified Result.
+
+The project deliberately records the same core trace through two browser paths:
+
+- **Deterministic submission render:** captured with Playwright's bundled
+  Chromium in headless mode. This path is optimized for exact repeatability and
+  is rendered twice during verification.
+- **Visible browser verification:** captured with the installed Google Chrome
+  application using `headless: false`. This path visibly drives the same state
+  machine in a normal browser session.
+
+Both recordings use the same core-generated evidence, narration, captions, and
+75-second timeline. One proves reproducibility. The other proves the experience
+in an installed, visible browser.
 
 Git can tell you which commit broke production. Agents now learn across
 sessions, but learned state has no equivalent debugger.
