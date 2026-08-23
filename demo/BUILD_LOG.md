@@ -137,7 +137,16 @@
 - Completed: 2026-08-23 12:47:28 PDT
 - Replaced: sanitized meta ledger with a core-backed attribution receipt
 - Visible fields: score path, suspect ID/file, source session, replay count, affected evals, quarantine, reversibility, and source preservation
-- Focus: full-screen judge-readable composition during the existing  state
+- Focus: full-screen judge-readable composition during the existing `meta` state
 - Safety: all trace-derived strings pass through the existing HTML escape boundary
 - Comment added: receipt values come only from the core trace
 - Proof: TypeScript build and all ten dashboard state screenshots pass
+
+## Hackathon phase 3 — receipt trace proof
+
+- Completed: 2026-08-23 12:48:54 PDT
+- Added: machine-readable value attributes for every receipt field
+- Compared: complete browser receipt against `coreTrace.evidenceReceipt`
+- Rehearsed: two full state-machine runs with exact disk-trace equality
+- Security: hostile memory and receipt markup rendered as inert text
+- Result: receipt matches the standalone core trace field for field

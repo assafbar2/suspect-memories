@@ -13,6 +13,11 @@
     "injectedElementCount": 0,
     "executed": false
   },
+  "receiptMarkupEscaped": {
+    "textPreserved": true,
+    "injectedElementCount": 0,
+    "executed": false
+  },
   "rehearsals": [
     {
       "pass": 1,
@@ -40,7 +45,34 @@
         "meta",
         "title_card"
       ],
-      "traceMatchesDisk": true
+      "traceMatchesDisk": true,
+      "evidenceReceipt": {
+        "source": "core-trace",
+        "scores": {
+          "healthy": 92,
+          "regressed": 58,
+          "recovered": 92
+        },
+        "suspect": {
+          "id": "memory-32",
+          "fileName": "memory-32.md",
+          "sessionId": 12
+        },
+        "replayCount": 5,
+        "affectedEvalIds": [
+          "rate-limit-scope",
+          "retry-policy",
+          "429-recovery",
+          "backoff-guidance"
+        ],
+        "quarantine": {
+          "status": "quarantined",
+          "memoryId": "memory-32",
+          "reversible": true,
+          "sourcePreserved": true
+        }
+      },
+      "receiptMatchesTrace": true
     },
     {
       "pass": 2,
@@ -68,7 +100,34 @@
         "meta",
         "title_card"
       ],
-      "traceMatchesDisk": true
+      "traceMatchesDisk": true,
+      "evidenceReceipt": {
+        "source": "core-trace",
+        "scores": {
+          "healthy": 92,
+          "regressed": 58,
+          "recovered": 92
+        },
+        "suspect": {
+          "id": "memory-32",
+          "fileName": "memory-32.md",
+          "sessionId": 12
+        },
+        "replayCount": 5,
+        "affectedEvalIds": [
+          "rate-limit-scope",
+          "retry-policy",
+          "429-recovery",
+          "backoff-guidance"
+        ],
+        "quarantine": {
+          "status": "quarantined",
+          "memoryId": "memory-32",
+          "reversible": true,
+          "sourcePreserved": true
+        }
+      },
+      "receiptMatchesTrace": true
     }
   ]
 }

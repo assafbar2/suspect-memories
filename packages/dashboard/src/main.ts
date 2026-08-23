@@ -284,36 +284,36 @@ const renderEvidenceReceipt = (): string => {
         <div class="receipt-trace">TRACE V${coreTrace.version}</div>
       </div>
       <div class="receipt-scores">
-        <div class="receipt-score healthy"><span data-receipt-field="healthy-score">${receipt.scores.healthy}</span><small>HEALTHY</small></div>
+        <div class="receipt-score healthy"><span data-receipt-field="healthy-score" data-receipt-value="${receipt.scores.healthy}">${receipt.scores.healthy}</span><small>HEALTHY</small></div>
         <div class="receipt-arrow">→</div>
-        <div class="receipt-score regressed"><span data-receipt-field="regressed-score">${receipt.scores.regressed}</span><small>REGRESSED</small></div>
+        <div class="receipt-score regressed"><span data-receipt-field="regressed-score" data-receipt-value="${receipt.scores.regressed}">${receipt.scores.regressed}</span><small>REGRESSED</small></div>
         <div class="receipt-arrow">→</div>
-        <div class="receipt-score recovered"><span data-receipt-field="recovered-score">${receipt.scores.recovered}</span><small>RECOVERED</small></div>
+        <div class="receipt-score recovered"><span data-receipt-field="recovered-score" data-receipt-value="${receipt.scores.recovered}">${receipt.scores.recovered}</span><small>RECOVERED</small></div>
       </div>
       <div class="receipt-grid">
         <div class="receipt-block">
           <small>SUSPECT MEMORY</small>
-          <strong data-receipt-field="suspect-id">${escapeHtml(receipt.suspect.id)}</strong>
-          <span data-receipt-field="suspect-file">${escapeHtml(receipt.suspect.fileName)}</span>
+          <strong data-receipt-field="suspect-id" data-receipt-value="${escapeHtml(receipt.suspect.id)}">${escapeHtml(receipt.suspect.id)}</strong>
+          <span data-receipt-field="suspect-file" data-receipt-value="${escapeHtml(receipt.suspect.fileName)}">${escapeHtml(receipt.suspect.fileName)}</span>
         </div>
         <div class="receipt-block compact">
           <small>ORIGIN</small>
-          <strong>SESSION <span data-receipt-field="source-session">#${receipt.suspect.sessionId}</span></strong>
-          <span><b data-receipt-field="replay-count">${receipt.replayCount}</b> replays</span>
+          <strong>SESSION <span data-receipt-field="source-session" data-receipt-value="${receipt.suspect.sessionId}">#${receipt.suspect.sessionId}</span></strong>
+          <span><b data-receipt-field="replay-count" data-receipt-value="${receipt.replayCount}">${receipt.replayCount}</b> replays</span>
         </div>
         <div class="receipt-block wide">
           <small>AFFECTED EVALS</small>
-          <div class="receipt-evals" data-receipt-field="affected-evals">${affectedEvalIds.map((id) => `<span>${id}</span>`).join("")}</div>
+          <div class="receipt-evals" data-receipt-field="affected-evals" data-receipt-value="${escapeHtml(JSON.stringify(receipt.affectedEvalIds))}">${affectedEvalIds.map((id) => `<span>${id}</span>`).join("")}</div>
         </div>
         <div class="receipt-block compact success">
           <small>QUARANTINE</small>
-          <strong data-receipt-field="quarantine-status">${escapeHtml(receipt.quarantine.status).toUpperCase()}</strong>
-          <span data-receipt-field="quarantine-reversible">${receipt.quarantine.reversible ? "REVERSIBLE" : "PERMANENT"}</span>
+          <strong data-receipt-field="quarantine-status" data-receipt-value="${escapeHtml(receipt.quarantine.status)}">${escapeHtml(receipt.quarantine.status).toUpperCase()}</strong>
+          <span data-receipt-field="quarantine-reversible" data-receipt-value="${receipt.quarantine.reversible}">${receipt.quarantine.reversible ? "REVERSIBLE" : "PERMANENT"}</span>
         </div>
         <div class="receipt-block compact success">
           <small>SOURCE MEMORY</small>
-          <strong data-receipt-field="source-preserved">${receipt.quarantine.sourcePreserved ? "PRESERVED" : "MISSING"}</strong>
-          <span data-receipt-field="quarantined-memory-id">${escapeHtml(receipt.quarantine.memoryId)}</span>
+          <strong data-receipt-field="source-preserved" data-receipt-value="${receipt.quarantine.sourcePreserved}">${receipt.quarantine.sourcePreserved ? "PRESERVED" : "MISSING"}</strong>
+          <span data-receipt-field="quarantined-memory-id" data-receipt-value="${escapeHtml(receipt.quarantine.memoryId)}">${escapeHtml(receipt.quarantine.memoryId)}</span>
         </div>
       </div>
       <div class="receipt-footer"><span>GENERATED FROM THE STANDALONE CORE TRACE</span><strong>ATTRIBUTION VERIFIED ✓</strong></div>
