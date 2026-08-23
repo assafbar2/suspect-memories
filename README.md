@@ -123,7 +123,7 @@ statistical confidence, interacting-memory attribution, production monitoring,
 or support for arbitrary memory providers. All memories are explicitly
 sanitized fixtures, not captured personal memory.
 
-Built with Codex at **The Fast Hackathon**, at **Y Combinator**, hosted by
+Built with Codex at **The Fast Hackathon at Y Combinator**, hosted by
 **Greptile**, with **Stripe** as a sponsor — August 2026.
 
 For the exact verification sequence and expected output, see

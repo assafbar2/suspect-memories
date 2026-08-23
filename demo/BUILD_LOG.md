@@ -236,3 +236,17 @@
 - Proof: two fresh renders exceed 0.995 structural similarity at all stable checkpoints
 - Audio: Thalia narration at -15.4 LUFS / -1.4 dBTP
 - Muted playback: completed at 1× through 75 seconds
+
+## Hackathon phase 10 — submission cleanup gate
+
+- Completed: August 23, 2026 at 4:32:12 PM PDT
+- Removed: macOS metadata and the obsolete 8-second timing frame
+- Updated: storyboard verifier for the final purpose-first title and 75-second runtime
+- Disclosure: completed event-time commit list and removed leftover draft wording
+- Dependencies: production audit reports no known vulnerabilities
+- Quality: both TypeScript projects compile and the dashboard builds
+- Core: tests and unplugged receipt audit pass
+- Browser: integration, state-machine, hostile-markup, and receipt equality proofs pass
+- Media: two fresh offline renders pass at minimum 0.99 structural similarity
+- Playback: final 75-second video completes muted at 1×
+- Repository: docs, links, secrets, tracked-file hygiene, and Git integrity pass

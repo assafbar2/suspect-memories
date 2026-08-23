@@ -8,31 +8,31 @@
   "perceptualSimilarity": [
     {
       "second": 3,
-      "ssim": 0.99996
+      "ssim": 0.999941
     },
     {
       "second": 9,
-      "ssim": 0.996632
+      "ssim": 0.996618
     },
     {
       "second": 20,
-      "ssim": 0.995321
+      "ssim": 0.995419
     },
     {
       "second": 37,
-      "ssim": 0.996359
+      "ssim": 0.997166
     },
     {
       "second": 49,
-      "ssim": 0.997352
+      "ssim": 0.99714
     },
     {
       "second": 60,
-      "ssim": 0.998429
+      "ssim": 0.998341
     },
     {
       "second": 68,
-      "ssim": 0.995739
+      "ssim": 0.996574
     }
   ],
   "loudness": {
@@ -56,31 +56,31 @@
       "frameHashes": [
         {
           "second": 3,
-          "hash": "MD5=b0bfc12a713340b96c6e072e1dffb8ed"
+          "hash": "MD5=5ed1b444f3e034aa08c2cce4448dc892"
         },
         {
           "second": 9,
-          "hash": "MD5=96bd76f2c14c8709600c61c064d57390"
+          "hash": "MD5=8c9d069fb4b2b17bd4ca72331fecacc7"
         },
         {
           "second": 20,
-          "hash": "MD5=4f56320a190b4847b7f29b7777d06b36"
+          "hash": "MD5=0cc2fca409fd0e4c7a7ab442edcd03d0"
         },
         {
           "second": 37,
-          "hash": "MD5=a4e5705555d99c108586f8dd1c7d687c"
+          "hash": "MD5=5a16dfe4d72d2a7613322805901546b8"
         },
         {
           "second": 49,
-          "hash": "MD5=d3299b6cd0c4587eb872b6d45570f207"
+          "hash": "MD5=43cb411bc802bb5256e47ce942ec5ea7"
         },
         {
           "second": 60,
-          "hash": "MD5=5ce8005e7dcb0cde1d30c0c67e62a03c"
+          "hash": "MD5=4203787055ddbf2b399659c38f03bd6a"
         },
         {
           "second": 68,
-          "hash": "MD5=991efaa367dfc18654c0ca010dd10062"
+          "hash": "MD5=c037a27aecd6782ce0766a5fd57e661b"
         }
       ]
     },
@@ -100,31 +100,31 @@
       "frameHashes": [
         {
           "second": 3,
-          "hash": "MD5=9c753471f8e3bee8c65eab89c409d7d7"
+          "hash": "MD5=6ce979d87b219206c7d5d1300c13d35b"
         },
         {
           "second": 9,
-          "hash": "MD5=4e8c24604c988267e2cc9e901ef3f86e"
+          "hash": "MD5=c22fe82db6d7275ebbde76833d10e39e"
         },
         {
           "second": 20,
-          "hash": "MD5=3176197b5d89b54e051392273bbff341"
+          "hash": "MD5=4adb456bbdd9046bf5c315970eba3930"
         },
         {
           "second": 37,
-          "hash": "MD5=42a1dd72f38aad6c61832c83e743b08f"
+          "hash": "MD5=ac2789c40e0283c0c94cc7511e7536f2"
         },
         {
           "second": 49,
-          "hash": "MD5=4f3482e9b732b024ced1c06eadda6789"
+          "hash": "MD5=3edc3b6d70549152248edc3ec37c9bd1"
         },
         {
           "second": 60,
-          "hash": "MD5=d6771ca29a5b4a93ef74631bf5ddec07"
+          "hash": "MD5=76f6fac29835ca527c8222da2550cba0"
         },
         {
           "second": 68,
-          "hash": "MD5=42e8b4978f9ae8221267b18442cb140f"
+          "hash": "MD5=d4efca099e210e39af11dae8a3d6222a"
         }
       ]
     }

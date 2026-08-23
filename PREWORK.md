@@ -4,7 +4,7 @@ Suspect Memories was conceived and built specifically as preparation for The
 Fast Hackathon. It was not an unrelated existing project or a generic side
 project later brought into the event. The goal of the prework was to arrive
 with a working prototype and use the official hackathon window for meaningful
-product improvements, proof, fresh media, and final delivery. 
+product improvements, proof, fresh media, and final delivery.
 
 Everything was built with Codex using my authorized workplace access.
 
@@ -61,6 +61,13 @@ Event-time commits:
 - `567c452` — prove receipt values from the core trace
 - `012e396` — regenerate live submission media
 - `297db03` — clarify hackathon provenance and presentation
+- `ef87a66` — clarify hackathon-specific prework
+- `8a620e3` — update the Codex usage description
+- `2e00307` — clarify the code tour and presentation flow
+- `1e6e5a4` — make the submission video purpose-first
+- `8eb3ec7` — produce submission video version two
+- `1e40dc4` — synchronize the opening timeline
+- `b22c58a` — hold the healthy baseline before regression
 
 ## Honest Boundary
 
