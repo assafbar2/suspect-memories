@@ -14,6 +14,7 @@ test("healthy, poisoned, and recovered fixtures score 92, 58, and 92", async () 
   await execFileAsync("pnpm", ["reset"], { cwd: repositoryRoot });
   const trace = await generateCoreTrace(repositoryRoot);
   assert.deepEqual(trace.scores, { healthy: 92, poisoned: 58, recovered: 92 });
+  assert.deepEqual(trace.evidenceReceipt.scores, { healthy: 92, regressed: 58, recovered: 92 });
 });
 
 test("bisection pins the seeded poison in five replays", async () => {
@@ -22,6 +23,18 @@ test("bisection pins the seeded poison in five replays", async () => {
   assert.equal(trace.suspect.id, "memory-32");
   assert.equal(trace.replayCount, 5);
   assert.deepEqual(trace.quarantine, ["memory-32"]);
+  assert.deepEqual(trace.evidenceReceipt, {
+    scores: { healthy: 92, regressed: 58, recovered: 92 },
+    suspect: { id: "memory-32", fileName: "memory-32.md", sessionId: 12 },
+    replayCount: 5,
+    affectedEvalIds: ["rate-limit-scope", "retry-policy", "429-recovery", "backoff-guidance"],
+    quarantine: {
+      status: "quarantined",
+      memoryId: "memory-32",
+      reversible: true,
+      sourcePreserved: true,
+    },
+  });
 });
 
 test("pnpm reset restores the known isolated demo state", async () => {
@@ -33,4 +46,3 @@ test("pnpm reset restores the known isolated demo state", async () => {
   assert.deepEqual(quarantine, []);
   assert.deepEqual(runtime, { state: "healthy", source: "seeded", offline: true });
 });
-

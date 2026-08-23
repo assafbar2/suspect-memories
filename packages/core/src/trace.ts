@@ -3,7 +3,7 @@ import { dirname, resolve } from "node:path";
 import { bisectMemories } from "./bisect.ts";
 import { loadExam, runExam } from "./exam.ts";
 import { createDemoStore } from "./memory-store.ts";
-import type { TraceEvent } from "./types.ts";
+import type { EvidenceReceipt, TraceEvent } from "./types.ts";
 
 export const generateCoreTrace = async (repositoryRoot: string) => {
   const store = createDemoStore(repositoryRoot);
@@ -24,6 +24,29 @@ export const generateCoreTrace = async (repositoryRoot: string) => {
 
   await store.quarantine(bisect.suspect.id);
   const recovered = await runExam(store, allMemories, exam);
+  const quarantinedMemoryIds = await store.getQuarantinedIds();
+
+  // Freeze the causal evidence only after recovery is verified.
+  const evidenceReceipt: EvidenceReceipt = {
+    scores: {
+      healthy: healthy.score,
+      regressed: poisoned.score,
+      recovered: recovered.score,
+    },
+    suspect: {
+      id: bisect.suspect.id,
+      fileName: bisect.suspect.fileName,
+      sessionId: bisect.suspect.sessionId,
+    },
+    replayCount: bisect.replayCount,
+    affectedEvalIds: regressionEvalIds,
+    quarantine: {
+      status: "quarantined",
+      memoryId: bisect.suspect.id,
+      reversible: true,
+      sourcePreserved: allMemories.some((memory) => memory.id === bisect.suspect.id),
+    },
+  };
 
   const events: TraceEvent[] = [
     { at: 0, state: "healthy", source: "core", data: { score: healthy.score, session: 11 } },
@@ -34,12 +57,12 @@ export const generateCoreTrace = async (repositoryRoot: string) => {
     { at: 43, state: "quarantining", source: "core", data: { memoryId: bisect.suspect.id, reversible: true } },
     { at: 47, state: "recovering", source: "core", data: { evalIds: regressionEvalIds } },
     { at: 53, state: "resolved", source: "core", data: { score: recovered.score, session: 13 } },
-    { at: 55, state: "meta", source: "presentation", data: { sanitized: true } },
+    { at: 55, state: "meta", source: "core", data: { evidenceReceipt } },
     { at: 65, state: "title_card", source: "presentation", data: {} },
   ];
 
   return {
-    version: 1,
+    version: 2,
     generatedAt: "2026-08-21T22:00:00Z",
     offline: true,
     memoryCount: allMemories.length,
@@ -48,7 +71,8 @@ export const generateCoreTrace = async (repositoryRoot: string) => {
     regressionEvalIds,
     suspect: bisect.suspect,
     replayCount: bisect.replayCount,
-    quarantine: await store.getQuarantinedIds(),
+    quarantine: quarantinedMemoryIds,
+    evidenceReceipt,
     events,
   };
 };

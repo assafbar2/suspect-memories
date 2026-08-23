@@ -12,6 +12,31 @@
   "quarantine": [
     "memory-32"
   ],
+  "evidenceReceipt": {
+    "scores": {
+      "healthy": 92,
+      "regressed": 58,
+      "recovered": 92
+    },
+    "suspect": {
+      "id": "memory-32",
+      "fileName": "memory-32.md",
+      "sessionId": 12
+    },
+    "replayCount": 5,
+    "affectedEvalIds": [
+      "rate-limit-scope",
+      "retry-policy",
+      "429-recovery",
+      "backoff-guidance"
+    ],
+    "quarantine": {
+      "status": "quarantined",
+      "memoryId": "memory-32",
+      "reversible": true,
+      "sourcePreserved": true
+    }
+  },
   "coreStates": [
     "healthy",
     "poisoned",
@@ -20,6 +45,7 @@
     "suspect_found",
     "quarantining",
     "recovering",
-    "resolved"
+    "resolved",
+    "meta"
   ]
 }

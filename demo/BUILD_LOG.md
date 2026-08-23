@@ -121,3 +121,13 @@
 - Integration: two rehearsals matched the disk trace; memory markup remained inert
 - Video: 72 seconds, 1440×900 H.264, 48 kHz stereo AAC, -15.6 LUFS / -1.5 dBTP
 - Baseline verdict: green before event-time product changes
+
+## Hackathon phase 1 — core evidence receipt
+
+- Completed: 2026-08-23 12:45:41 PDT
+- Core trace version: 2
+- Added: healthy, regressed, and recovered scores in one receipt
+- Added: suspect ID, filename, source session, replay count, and affected eval IDs
+- Added: quarantine status, reversibility, and source-preserved confirmation
+- Comment added: receipt freezes only after recovery is verified
+- Proof: existing three-test core suite and dashboard-unplugged audit pass
