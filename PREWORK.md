@@ -4,10 +4,9 @@ Suspect Memories was conceived and built specifically as preparation for The
 Fast Hackathon. It was not an unrelated existing project or a generic side
 project later brought into the event. The goal of the prework was to arrive
 with a working prototype and use the official hackathon window for meaningful
-product improvements, proof, fresh media, and final delivery.
+product improvements, proof, fresh media, and final delivery. 
 
-The prepared code was explicitly allowed. I built it with Codex using my
-authorized workplace access.
+Everything was built with Codex using my authorized workplace access.
 
 ## Event
 
