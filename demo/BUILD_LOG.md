@@ -210,3 +210,15 @@
 - Duration: extended from 72 to 75 seconds
 - Repository docs: added a plain-English explanation of the memory boundary and Sanity score
 - Verification: two offline renders, 75-second muted playback, timing comparison, audio normalization, and visible Chrome recording pass
+
+## Hackathon phase 8 — opening synchronization fix
+
+- Completed: August 23, 2026 at 3:47:19 PM PDT
+- Preserved: previous cut at Git tag `submission-video-v2`
+- Opening: extended from six to eight seconds
+- Timeline: shifted poison, issue, and bisection states together to preserve later timing
+- Narration: regenerated Thalia timing for the shifted early sequence
+- Renderer: stopped recording on page close and trimmed from measured browser pre-roll
+- Proof: compares stable, downscaled grayscale frames to ignore scanline phase
+- Result: two fresh 75-second renders exceed 0.995 similarity at every sampled state
+- Muted playback: completed at 1× through 75 seconds

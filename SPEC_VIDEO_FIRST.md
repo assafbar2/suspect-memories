@@ -282,9 +282,9 @@ cached. If that cache is unavailable, use macOS `say` and continue.
 
 | Time | Picture | Narration purpose |
 | --- | --- | --- |
-| 0–6s | Healthy chart and product name | Establish that agents learn and can learn incorrectly |
-| 6–15s | Session #12 lands; score drops; issue appears | Show the failure without explanation overhead |
-| 15–32s | Bisect stream narrows 32 memories to one | Make the engineering visually legible |
+| 0–8s | Full-screen problem/solution hook, then healthy chart | Give judges enough time to read and understand the category |
+| 8–17s | Session #12 lands; score drops; issue appears | Show the failure without explanation overhead |
+| 17–32s | Bisect stream narrows 32 memories to one | Make the engineering visually legible |
 | 32–43s | Suspect memory reveal | Deliver the central payoff |
 | 43–55s | Quarantine and recovery animation | Complete the debugging story |
 | 55–65s | Core-generated evidence receipt | Prove the full causal chain in one readable view |

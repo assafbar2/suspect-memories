@@ -47,7 +47,7 @@ body::before {
     radial-gradient(circle at 50% 44%, rgba(41, 138, 74, .17), transparent 38%),
     #050807;
   text-align: center;
-  animation: intro-exit 6s ease forwards;
+  animation: intro-exit 8s ease forwards;
   pointer-events: none;
 }
 .intro-mark { color: var(--muted); font-size: 11px; letter-spacing: .3em; }

@@ -236,8 +236,9 @@ Allow several minutes. Expected result:
 - `credentialsRemoved`: `true`.
 - `forbiddenModelCalls`: empty.
 - `timingIdentical`: `true`.
-- Every sampled SSIM value is at least `0.975`; this tolerates the blinking
-  cursor while still catching state or timing drift.
+- Every sampled structural-similarity value is at least `0.99` after
+  downscaling and lightly blurring the frames. This ignores scanline phase and
+  cursor blink while still catching state or layout drift.
 - Loudness is between `-18` and `-14` LUFS.
 - Both outputs are 75 seconds, H.264, 1440×900, and contain 48 kHz stereo AAC.
 

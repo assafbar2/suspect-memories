@@ -50,9 +50,9 @@ export const generateCoreTrace = async (repositoryRoot: string) => {
 
   const events: TraceEvent[] = [
     { at: 0, state: "healthy", source: "core", data: { score: healthy.score, session: 11 } },
-    { at: 6, state: "poisoned", source: "core", data: { score: poisoned.score, session: 12 } },
-    { at: 10, state: "issue_open", source: "core", data: { from: healthy.score, to: poisoned.score, failedEvalIds: regressionEvalIds } },
-    { at: 15, state: "bisecting", source: "core", data: { rounds: bisect.rounds } },
+    { at: 8, state: "poisoned", source: "core", data: { score: poisoned.score, session: 12 } },
+    { at: 12, state: "issue_open", source: "core", data: { from: healthy.score, to: poisoned.score, failedEvalIds: regressionEvalIds } },
+    { at: 17, state: "bisecting", source: "core", data: { rounds: bisect.rounds } },
     { at: 32, state: "suspect_found", source: "core", data: { suspect: bisect.suspect, replayCount: bisect.replayCount } },
     { at: 43, state: "quarantining", source: "core", data: { memoryId: bisect.suspect.id, reversible: true } },
     { at: 47, state: "recovering", source: "core", data: { evalIds: regressionEvalIds } },

@@ -1,15 +1,15 @@
 1
-00:00:00,300 --> 00:00:05,700
+00:00:00,300 --> 00:00:06,300
 Git finds the commit that broke production.
 Suspect Memories finds the memory that broke your agent.
 
 2
-00:00:06,500 --> 00:00:14,500
+00:00:08,400 --> 00:00:16,400
 Suspect Memories treats every session like a release.
 Session twelve just broke production.
 
 3
-00:00:15,400 --> 00:00:31,400
+00:00:17,300 --> 00:00:31,400
 It replays the failed exam against smaller memory sets:
 thirty-two candidates, then sixteen, eight, four, two.
 

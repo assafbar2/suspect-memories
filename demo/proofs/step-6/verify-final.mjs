@@ -6,7 +6,9 @@ const repositoryRoot = new URL("../../../", import.meta.url);
 const proofRoot = new URL("./", import.meta.url);
 const runEnvironment = { ...process.env, DEMO_OFFLINE: "1" };
 const reuseExisting = process.env.VERIFY_EXISTING === "1";
-const minimumSimilarity = 0.975;
+const minimumSimilarity = 0.99;
+// Sample stable states rather than exact transition boundaries.
+const sampleSeconds = [3, 9, 20, 37, 49, 60, 68];
 delete runEnvironment.OPENAI_API_KEY;
 delete runEnvironment.ANTHROPIC_API_KEY;
 delete runEnvironment.OPENROUTER_API_KEY;
@@ -35,7 +37,7 @@ const frameSimilarity = (firstPath, secondPath, second) => {
       "-ss", String(second), "-i", firstPath,
       "-ss", String(second), "-i", secondPath,
       "-frames:v", "1",
-      "-lavfi", "ssim",
+      "-filter_complex", "[0:v]scale=360:-1,format=gray,gblur=sigma=1[a];[1:v]scale=360:-1,format=gray,gblur=sigma=1[b];[a][b]ssim",
       "-f", "null", "-",
     ],
     { cwd: repositoryRoot, encoding: "utf8" },
@@ -75,13 +77,13 @@ for (let pass = 1; pass <= 2; pass += 1) {
     duration: Number(metadata.format.duration),
     video: metadata.streams.find((stream) => stream.codec_type === "video"),
     audio: metadata.streams.find((stream) => stream.codec_type === "audio"),
-    frameHashes: [3, 8, 20, 37, 49, 60, 68].map((second) => ({ second, hash: frameHash(copy.pathname, second) })),
+    frameHashes: sampleSeconds.map((second) => ({ second, hash: frameHash(copy.pathname, second) })),
   });
 }
 
 const frames = [];
 mkdirSync(proofRoot, { recursive: true });
-for (const second of [3, 8, 20, 37, 49, 60, 68]) {
+for (const second of sampleSeconds) {
   const output = new URL(`frame-${String(second).padStart(2, "0")}.png`, proofRoot);
   run("ffmpeg", ["-y", "-v", "error", "-ss", String(second), "-i", passes[1].path, "-frames:v", "1", output.pathname]);
   frames.push({ second, data: readFileSync(output).toString("base64") });
@@ -108,7 +110,7 @@ try {
   await browser.close();
 }
 
-const similarities = [3, 8, 20, 37, 49, 60, 68].map((second) => ({
+const similarities = sampleSeconds.map((second) => ({
   second,
   ssim: frameSimilarity(passes[0].path, passes[1].path, second),
 }));
