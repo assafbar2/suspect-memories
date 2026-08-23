@@ -129,7 +129,8 @@ Check these moments:
 - `suspect_found`: the large reveal shows `memory-32.md` and the poisoned text.
 - `recovering`: the heading says quarantine is applied and failed checks replay.
 - `resolved`: Sanity is 92% and the source memory remains preserved.
-- `meta`: the ledger is explicitly labeled sanitized and local.
+- `meta`: the evidence receipt shows 92 → 58 → 92, `memory-32`, session 12,
+  five replays, four affected evals, quarantined/reversible, and preserved.
 - `title_card`: the final product name and one-line pitch are readable.
 
 Stop the server with `Ctrl+C`.
@@ -166,7 +167,7 @@ Expected output:
 demo/video.mp4
 ```
 
-The command takes roughly 90 seconds because it captures the full 72-second
+The command takes roughly 90 seconds because it captures the full 75-second
 timeline in real time. It must report zero blocked external requests.
 
 Open the video:
@@ -183,8 +184,8 @@ Watch once with sound and once muted. Confirm:
 - The suspect reveal is the visual climax.
 - Recovery clearly follows quarantine.
 - Captions make the story understandable while muted.
-- The meta narration says the fixtures are sanitized; it does not claim they
-  are real captured memories.
+- The evidence narration states that the receipt comes from the same core
+  trace as the regression and recovery.
 
 ## 7. Inspect the video technically
 
@@ -235,10 +236,11 @@ Allow several minutes. Expected result:
 - `credentialsRemoved`: `true`.
 - `forbiddenModelCalls`: empty.
 - `timingIdentical`: `true`.
-- Every sampled SSIM value is at least `0.975`; this tolerates the blinking
-  cursor while still catching state or timing drift.
+- Every sampled structural-similarity value is at least `0.99` after
+  downscaling and lightly blurring the frames. This ignores scanline phase and
+  cursor blink while still catching state or layout drift.
 - Loudness is between `-18` and `-14` LUFS.
-- Both outputs are 72 seconds, H.264, 1440×900, and contain 48 kHz stereo AAC.
+- Both outputs are 75 seconds, H.264, 1440×900, and contain 48 kHz stereo AAC.
 
 Review the generated contact sheet:
 
@@ -260,8 +262,8 @@ Expected result:
   "ended": true,
   "muted": true,
   "playbackRate": 1,
-  "currentTime": 72,
-  "duration": 72
+  "currentTime": 75,
+  "duration": 75
 }
 ```
 

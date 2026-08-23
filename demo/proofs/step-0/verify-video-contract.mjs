@@ -25,7 +25,8 @@ const requiredSections = [
   "## Required transition order",
   "## Honesty map",
   "SUSPECT MEMORIES",
-  "Git bisect for an agent's learned behavior.",
+  "Find the memory that broke your agent.",
+  "Git bisect for learned state.",
 ];
 const missingSections = requiredSections.filter((section) => !source.includes(section));
 

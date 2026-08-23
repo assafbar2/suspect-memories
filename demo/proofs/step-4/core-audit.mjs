@@ -27,6 +27,7 @@ const expectedStates = [
   "quarantining",
   "recovering",
   "resolved",
+  "meta",
 ];
 const coreStates = trace.events.filter((event) => event.source === "core").map((event) => event.state);
 const ok =
@@ -34,6 +35,13 @@ const ok =
   trace.suspect.id === "memory-32" &&
   trace.replayCount === 5 &&
   JSON.stringify(trace.quarantine) === JSON.stringify(["memory-32"]) &&
+  JSON.stringify(trace.evidenceReceipt) === JSON.stringify({
+    scores: { healthy: 92, regressed: 58, recovered: 92 },
+    suspect: { id: "memory-32", fileName: "memory-32.md", sessionId: 12 },
+    replayCount: 5,
+    affectedEvalIds: ["rate-limit-scope", "retry-policy", "429-recovery", "backoff-guidance"],
+    quarantine: { status: "quarantined", memoryId: "memory-32", reversible: true, sourcePreserved: true },
+  }) &&
   JSON.stringify(coreStates) === JSON.stringify(expectedStates) &&
   dashboardReferences.length === 0;
 
@@ -45,10 +53,10 @@ const result = {
   suspect: trace.suspect.id,
   replayCount: trace.replayCount,
   quarantine: trace.quarantine,
+  evidenceReceipt: trace.evidenceReceipt,
   coreStates,
 };
 writeFileSync(new URL("result.json", import.meta.url), `${JSON.stringify(result, null, 2)}\n`);
 writeFileSync(new URL("core-trace.json", import.meta.url), `${JSON.stringify(trace, null, 2)}\n`);
 console.log(JSON.stringify(result, null, 2));
 if (!ok) process.exit(1);
-

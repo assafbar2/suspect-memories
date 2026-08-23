@@ -1,16 +1,15 @@
 {
-  "durationSeconds": 72,
+  "durationSeconds": 75,
   "events": [
     { "at": 0, "state": "healthy" },
-    { "at": 6, "state": "poisoned" },
-    { "at": 10, "state": "issue_open" },
-    { "at": 15, "state": "bisecting" },
+    { "at": 10, "state": "poisoned" },
+    { "at": 14, "state": "issue_open" },
+    { "at": 19, "state": "bisecting" },
     { "at": 32, "state": "suspect_found" },
     { "at": 43, "state": "quarantining" },
     { "at": 47, "state": "recovering" },
     { "at": 53, "state": "resolved" },
     { "at": 55, "state": "meta" },
-    { "at": 65, "state": "title_card" }
+    { "at": 64.5, "state": "title_card" }
   ]
 }
-

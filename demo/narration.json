@@ -1,16 +1,16 @@
 [
   {
     "start": 0.3,
-    "end": 5.7,
+    "end": 6.3,
     "text": "Git finds the commit that broke production. Suspect Memories finds the memory that broke your agent."
   },
   {
-    "start": 6.5,
-    "end": 14.5,
+    "start": 10.4,
+    "end": 18.4,
     "text": "Suspect Memories treats every session like a release. Session twelve just broke production."
   },
   {
-    "start": 15.4,
+    "start": 19.3,
     "end": 31.4,
     "text": "It replays the failed exam against smaller memory sets: thirty-two candidates, then sixteen, eight, four, two."
   },
@@ -25,13 +25,13 @@
     "text": "Quarantine is reversible. Remove the lesson, replay the exam, and the agent's sanity returns."
   },
   {
-    "start": 55.4,
-    "end": 64.4,
-    "text": "Codex built this app. These sanitized fixtures show how an agent's working memory could be debugged."
+    "start": 55.2,
+    "end": 63.9,
+    "text": "The receipt shows the score fall and recover, the memory that caused it, and proof that quarantine fixed the agent without deleting the source."
   },
   {
-    "start": 65.3,
-    "end": 71.5,
-    "text": "Suspect Memories. Git bisect for an agent's learned behavior."
+    "start": 64.7,
+    "end": 74.5,
+    "text": "The repository includes the core debugger, terminal dashboard, automated video pipeline, and every proof artifact. Suspect Memories finds the memory that broke your agent."
   }
 ]

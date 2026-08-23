@@ -50,6 +50,7 @@ try {
     const browserTrace = await page.evaluate(() => window.suspectDemo.getTrace());
     const states = browserTrace.events.map((event) => event.state);
     const observed = [await page.evaluate(() => window.suspectDemo.getState())];
+    let evidenceReceipt;
 
     for (const state of states.slice(1)) {
       observed.push(await page.evaluate((next) => window.suspectDemo.transition(next), state));
@@ -62,10 +63,51 @@ try {
         if (Number(score) !== browserTrace.scores.recovered) throw new Error("UI recovery score does not match core trace");
         if (pass === 2) await page.screenshot({ path: new URL("resolved-from-core.png", import.meta.url).pathname });
       }
+      if (state === "meta") {
+        evidenceReceipt = await page.evaluate(() => {
+          const value = (field) => document.querySelector(`[data-receipt-field="${field}"]`)?.getAttribute("data-receipt-value");
+          return {
+            source: document.querySelector(".evidence-receipt")?.getAttribute("data-receipt-source"),
+            scores: {
+              healthy: Number(value("healthy-score")),
+              regressed: Number(value("regressed-score")),
+              recovered: Number(value("recovered-score")),
+            },
+            suspect: {
+              id: value("suspect-id"),
+              fileName: value("suspect-file"),
+              sessionId: Number(value("source-session")),
+            },
+            replayCount: Number(value("replay-count")),
+            affectedEvalIds: JSON.parse(value("affected-evals") ?? "[]"),
+            quarantine: {
+              status: value("quarantine-status"),
+              memoryId: value("quarantined-memory-id"),
+              reversible: value("quarantine-reversible") === "true",
+              sourcePreserved: value("source-preserved") === "true",
+            },
+          };
+        });
+      }
       await page.waitForTimeout(60);
     }
 
-    rehearsals.push({ pass, states, observed, traceMatchesDisk: JSON.stringify(browserTrace) === JSON.stringify(expectedTrace) });
+    rehearsals.push({
+      pass,
+      states,
+      observed,
+      traceMatchesDisk: JSON.stringify(browserTrace) === JSON.stringify(expectedTrace),
+      evidenceReceipt,
+      receiptMatchesTrace:
+        evidenceReceipt?.source === "core-trace" &&
+        JSON.stringify({
+          scores: evidenceReceipt.scores,
+          suspect: evidenceReceipt.suspect,
+          replayCount: evidenceReceipt.replayCount,
+          affectedEvalIds: evidenceReceipt.affectedEvalIds,
+          quarantine: evidenceReceipt.quarantine,
+        }) === JSON.stringify(browserTrace.evidenceReceipt),
+    });
   }
 
   await page.goto("http://127.0.0.1:4173/?state=healthy", { waitUntil: "networkidle" });
@@ -83,14 +125,34 @@ try {
     executed: Boolean(window.__memoryMarkupExecuted),
   }), maliciousMemory);
 
+  await page.goto("http://127.0.0.1:4173/?state=healthy", { waitUntil: "networkidle" });
+  const maliciousReceipt = '<img src=x onerror="window.__receiptMarkupExecuted=true">';
+  await page.evaluate((value) => {
+    window.suspectDemo.getTrace().evidenceReceipt.suspect.id = value;
+    window.suspectDemo.getTrace().evidenceReceipt.suspect.fileName = `<script>${value}</script>.md`;
+    window.suspectDemo.getTrace().evidenceReceipt.affectedEvalIds = [value];
+  }, maliciousReceipt);
+  for (const state of expectedTrace.events.map((event) => event.state).slice(1, 9)) {
+    await page.evaluate((next) => window.suspectDemo.transition(next), state);
+  }
+  const receiptMarkupEscaped = await page.evaluate((expectedText) => ({
+    textPreserved: document.querySelector(".evidence-receipt")?.textContent?.includes(expectedText) ?? false,
+    injectedElementCount: document.querySelectorAll(".evidence-receipt img, .evidence-receipt script").length,
+    executed: Boolean(window.__receiptMarkupExecuted),
+  }), maliciousReceipt);
+
   const ok =
     forbiddenSeededResults.length === 0 &&
     memoryMarkupEscaped.textPreserved &&
     memoryMarkupEscaped.injectedElementCount === 0 &&
     !memoryMarkupEscaped.executed &&
+    receiptMarkupEscaped.textPreserved &&
+    receiptMarkupEscaped.injectedElementCount === 0 &&
+    !receiptMarkupEscaped.executed &&
     rehearsals.every(
       (rehearsal) =>
         rehearsal.traceMatchesDisk &&
+        rehearsal.receiptMatchesTrace &&
         JSON.stringify(rehearsal.states) === JSON.stringify(rehearsal.observed),
     );
   const result = {
@@ -100,6 +162,7 @@ try {
     suspect: expectedTrace.suspect.id,
     replayCount: expectedTrace.replayCount,
     memoryMarkupEscaped,
+    receiptMarkupEscaped,
     rehearsals,
   };
   writeFileSync(new URL("result.json", import.meta.url), `${JSON.stringify(result, null, 2)}\n`);

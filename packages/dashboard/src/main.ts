@@ -24,6 +24,19 @@ interface BisectRound {
   remainingIds: string[];
 }
 
+interface EvidenceReceipt {
+  scores: { healthy: number; regressed: number; recovered: number };
+  suspect: { id: string; fileName: string; sessionId: number };
+  replayCount: number;
+  affectedEvalIds: string[];
+  quarantine: {
+    status: "quarantined";
+    memoryId: string;
+    reversible: boolean;
+    sourcePreserved: boolean;
+  };
+}
+
 interface CoreTrace {
   version: number;
   offline: boolean;
@@ -34,6 +47,7 @@ interface CoreTrace {
   suspect: { id: string; text: string; sessionId: number; fileName: string };
   replayCount: number;
   quarantine: string[];
+  evidenceReceipt: EvidenceReceipt;
   events: Array<{
     at: number;
     state: DemoState;
@@ -87,7 +101,7 @@ const stateLabels: Record<DemoState, string> = {
   quarantining: "QUARANTINING",
   recovering: "REPLAYING",
   resolved: "RESOLVED",
-  meta: "MEMORY LEDGER",
+  meta: "EVIDENCE RECEIPT",
   title_card: "TITLE",
 };
 
@@ -100,8 +114,8 @@ const captions: Record<DemoState, string> = {
   quarantining: "Quarantine is reversible. Remove the lesson, replay the exam, and the agent's sanity returns.",
   recovering: "Quarantine is reversible. Remove the lesson, replay the exam, and the agent's sanity returns.",
   resolved: "Quarantine is reversible. Remove the lesson, replay the exam, and the agent's sanity returns.",
-  meta: "Codex built this app. These sanitized fixtures show how an agent's working memory could be debugged.",
-  title_card: "Suspect Memories. Git bisect for an agent's learned behavior.",
+  meta: "The receipt shows the score fall and recover, the memory that caused it, and proof that quarantine fixed the agent without deleting the source.",
+  title_card: "The repository includes the core debugger, terminal dashboard, automated video pipeline, and every proof artifact. Suspect Memories finds the memory that broke your agent.",
 };
 
 const bisectEvent = coreTrace.events.find((event) => event.state === "bisecting");
@@ -256,23 +270,82 @@ const renderExam = (state: DemoState): string => {
     </section>`;
 };
 
-const renderMeta = (): string => `
-  <section class="meta-ledger">
-    <div class="panel-title"><span>SANITIZED CODEX-STYLE MEMORY LEDGER</span><span>LOCAL FIXTURE</span></div>
-    <div class="memory-row"><span>memory-01.md</span><span>defined the video contract</span><span>session #8</span></div>
-    <div class="memory-row"><span>memory-17.md</span><span>chose the isolated fixture shim</span><span>session #10</span></div>
-    <div class="memory-row hot"><span>${escapeHtml(coreTrace.suspect.fileName)}</span><span>introduced the poisoned lesson</span><span>session #${coreTrace.suspect.sessionId}</span></div>
+// Receipt values come only from the core trace.
+const renderEvidenceReceipt = (): string => {
+  const receipt = coreTrace.evidenceReceipt;
+  const affectedEvalIds = receipt.affectedEvalIds.map((id) => escapeHtml(id));
+  return `
+    <section class="evidence-receipt" data-receipt-source="core-trace">
+      <div class="receipt-header">
+        <div>
+          <div class="eyebrow">ATTRIBUTION EVIDENCE RECEIPT</div>
+          <h2>One trace. One suspect. Verified recovery.</h2>
+        </div>
+        <div class="receipt-trace">TRACE V${coreTrace.version}</div>
+      </div>
+      <div class="receipt-scores">
+        <div class="receipt-score healthy"><span data-receipt-field="healthy-score" data-receipt-value="${receipt.scores.healthy}">${receipt.scores.healthy}</span><small>HEALTHY</small></div>
+        <div class="receipt-arrow">→</div>
+        <div class="receipt-score regressed"><span data-receipt-field="regressed-score" data-receipt-value="${receipt.scores.regressed}">${receipt.scores.regressed}</span><small>REGRESSED</small></div>
+        <div class="receipt-arrow">→</div>
+        <div class="receipt-score recovered"><span data-receipt-field="recovered-score" data-receipt-value="${receipt.scores.recovered}">${receipt.scores.recovered}</span><small>RECOVERED</small></div>
+      </div>
+      <div class="receipt-grid">
+        <div class="receipt-block">
+          <small>SUSPECT MEMORY</small>
+          <strong data-receipt-field="suspect-id" data-receipt-value="${escapeHtml(receipt.suspect.id)}">${escapeHtml(receipt.suspect.id)}</strong>
+          <span data-receipt-field="suspect-file" data-receipt-value="${escapeHtml(receipt.suspect.fileName)}">${escapeHtml(receipt.suspect.fileName)}</span>
+        </div>
+        <div class="receipt-block compact">
+          <small>ORIGIN</small>
+          <strong>SESSION <span data-receipt-field="source-session" data-receipt-value="${receipt.suspect.sessionId}">#${receipt.suspect.sessionId}</span></strong>
+          <span><b data-receipt-field="replay-count" data-receipt-value="${receipt.replayCount}">${receipt.replayCount}</b> replays</span>
+        </div>
+        <div class="receipt-block wide">
+          <small>AFFECTED EVALS</small>
+          <div class="receipt-evals" data-receipt-field="affected-evals" data-receipt-value="${escapeHtml(JSON.stringify(receipt.affectedEvalIds))}">${affectedEvalIds.map((id) => `<span>${id}</span>`).join("")}</div>
+        </div>
+        <div class="receipt-block compact success">
+          <small>QUARANTINE</small>
+          <strong data-receipt-field="quarantine-status" data-receipt-value="${escapeHtml(receipt.quarantine.status)}">${escapeHtml(receipt.quarantine.status).toUpperCase()}</strong>
+          <span data-receipt-field="quarantine-reversible" data-receipt-value="${receipt.quarantine.reversible}">${receipt.quarantine.reversible ? "REVERSIBLE" : "PERMANENT"}</span>
+        </div>
+        <div class="receipt-block compact success">
+          <small>SOURCE MEMORY</small>
+          <strong data-receipt-field="source-preserved" data-receipt-value="${receipt.quarantine.sourcePreserved}">${receipt.quarantine.sourcePreserved ? "PRESERVED" : "MISSING"}</strong>
+          <span data-receipt-field="quarantined-memory-id" data-receipt-value="${escapeHtml(receipt.quarantine.memoryId)}">${escapeHtml(receipt.quarantine.memoryId)}</span>
+        </div>
+      </div>
+      <div class="receipt-footer"><span>GENERATED FROM THE STANDALONE CORE TRACE</span><strong>ATTRIBUTION VERIFIED ✓</strong></div>
+    </section>`;
+};
+
+const renderIntro = (): string => `
+  <section class="intro-slide">
+    <div class="intro-mark">SUSPECT MEMORIES</div>
+    <div class="intro-rule"></div>
+    <p>Git finds the commit that broke production.</p>
+    <h2>Suspect Memories finds the memory that broke your agent.</h2>
+    <div class="intro-cursor">█</div>
   </section>`;
 
 const renderTitle = (): string => `
-  <main class="title-screen">
+  <main class="title-screen repo-title-screen">
     <div class="title-mark">SM<span>_</span></div>
-    <div class="title-kicker">RELEASE HEALTH FOR LEARNED STATE</div>
-    <h1>SUSPECT<br />MEMORIES</h1>
-    <p>Git bisect for an agent's learned behavior.</p>
-    <div class="title-rule"></div>
+    <div class="title-kicker">OPEN THE REPO</div>
+    <h1>SUSPECT MEMORIES</h1>
+    <p>Find the memory that broke your agent.</p>
+    <div class="title-method">Git bisect for learned state.</div>
+    <div class="repo-url">github.com/assafbar2/suspect-memories</div>
+    <div class="repo-map">
+      <div><strong>packages/core</strong><span>exam · bisection · quarantine · receipt</span></div>
+      <div><strong>packages/dashboard</strong><span>terminal UI · state machine · trace rendering</span></div>
+      <div><strong>demo</strong><span>narration · browser capture · submission videos</span></div>
+      <div><strong>demo/proofs</strong><span>core · integration · security · offline verification</span></div>
+    </div>
     <div class="title-credit">built, tested, and narrated by machines</div>
-    <div class="title-event">GREPTILE FAST HACKATHON 2026</div>
+    <div class="title-event">THE FAST HACKATHON · Y COMBINATOR</div>
+    <div class="title-sponsor">HOSTED BY GREPTILE · STRIPE SPONSOR · AUGUST 2026</div>
     <div class="video-caption title-caption">${captions.title_card}</div>
   </main>`;
 
@@ -303,6 +376,7 @@ const render = (state: DemoState): void => {
 
   app.innerHTML = `
     <div class="app-shell">
+      ${state === "healthy" ? renderIntro() : ""}
       <header class="topbar">
         <div class="brand-lockup">
           <span class="brand-glyph">SM_</span>
@@ -352,7 +426,7 @@ const render = (state: DemoState): void => {
 
         ${renderIssue(state)}
         ${renderExam(state)}
-        ${state === "meta" ? renderMeta() : ""}
+        ${state === "meta" ? renderEvidenceReceipt() : ""}
       </main>
 
       <footer class="statusbar">

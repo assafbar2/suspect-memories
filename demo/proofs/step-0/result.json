@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "totalSeconds": 72,
+  "totalSeconds": 75,
   "states": [
     "healthy",
     "poisoned",
@@ -19,6 +19,7 @@
     "## Required transition order",
     "## Honesty map",
     "SUSPECT MEMORIES",
-    "Git bisect for an agent's learned behavior."
+    "Find the memory that broke your agent.",
+    "Git bisect for learned state."
   ]
 }

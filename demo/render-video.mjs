@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { access, mkdir, readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
+import { access, mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { spawn, spawnSync } from "node:child_process";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -134,6 +134,7 @@ const waitForServer = async () => {
 
 let browser;
 const blockedRequests = [];
+let preRollSeconds = 0;
 try {
   await waitForServer();
   const browserChannel = process.env.DEMO_BROWSER_CHANNEL;
@@ -155,9 +156,12 @@ try {
       await route.abort();
     }
   });
+  const recordingStartedAt = Date.now();
   const page = await context.newPage();
+  const pageVideo = page.video();
   await page.goto("http://127.0.0.1:4173/?state=healthy", { waitUntil: "networkidle" });
   const startedAt = Date.now();
+  preRollSeconds = Math.max(0, (startedAt - recordingStartedAt) / 1000);
 
   for (const event of timeline.events.slice(1)) {
     const target = startedAt + event.at * 1000;
@@ -168,11 +172,10 @@ try {
 
   const finalWait = startedAt + timeline.durationSeconds * 1000 - Date.now();
   if (finalWait > 0) await page.waitForTimeout(finalWait);
+  await page.close();
   await context.close();
-
-  const captured = (await readdir(captureRoot)).filter((file) => file.endsWith(".webm"));
-  if (captured.length !== 1) throw new Error(`Expected one dashboard capture, found ${captured.length}`);
-  await rename(resolve(captureRoot, captured[0]), rawVideo);
+  if (!pageVideo) throw new Error("Playwright video recording was not created");
+  await rename(await pageVideo.path(), rawVideo);
 } finally {
   await browser?.close();
   server.kill("SIGTERM");
@@ -188,7 +191,8 @@ const rawDuration = Number(capture("ffprobe", [
   "-of", "default=nw=1:nk=1",
   rawVideo,
 ]));
-const trimOffset = Math.max(0, rawDuration - timeline.durationSeconds);
+const trimOffset = preRollSeconds;
+const postRollSeconds = Math.max(0, rawDuration - trimOffset - timeline.durationSeconds);
 
 run("ffmpeg", [
   "-y",
@@ -212,5 +216,5 @@ run("ffmpeg", [
 if (outputFileName === "video.mp4") {
   run("ffmpeg", ["-y", "-ss", "37", "-i", outputVideo, "-frames:v", "1", "-update", "1", resolve(demoRoot, "hero.png")], { env: offlineEnvironment });
 }
-await writeFile(resolve(captureRoot, "offline-proof.json"), `${JSON.stringify({ ok: true, blockedRequests, rawDuration, trimOffset, narrationSource, browserChannel: process.env.DEMO_BROWSER_CHANNEL ?? "chromium", headless: process.env.DEMO_HEADLESS !== "0" }, null, 2)}\n`);
-console.log(JSON.stringify({ ok: true, output: `demo/${outputFileName}`, durationSeconds: timeline.durationSeconds, blockedRequests, rawDuration, trimOffset, narrationSource }));
+await writeFile(resolve(captureRoot, "offline-proof.json"), `${JSON.stringify({ ok: true, blockedRequests, rawDuration, trimOffset, postRollSeconds, narrationSource, browserChannel: process.env.DEMO_BROWSER_CHANNEL ?? "chromium", headless: process.env.DEMO_HEADLESS !== "0" }, null, 2)}\n`);
+console.log(JSON.stringify({ ok: true, output: `demo/${outputFileName}`, durationSeconds: timeline.durationSeconds, blockedRequests, rawDuration, trimOffset, postRollSeconds, narrationSource }));

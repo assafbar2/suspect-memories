@@ -1,15 +1,15 @@
 1
-00:00:00,300 --> 00:00:05,700
+00:00:00,300 --> 00:00:06,300
 Git finds the commit that broke production.
 Suspect Memories finds the memory that broke your agent.
 
 2
-00:00:06,500 --> 00:00:14,500
+00:00:10,400 --> 00:00:18,400
 Suspect Memories treats every session like a release.
 Session twelve just broke production.
 
 3
-00:00:15,400 --> 00:00:31,400
+00:00:19,300 --> 00:00:31,400
 It replays the failed exam against smaller memory sets:
 thirty-two candidates, then sixteen, eight, four, two.
 
@@ -24,10 +24,11 @@ Quarantine is reversible. Remove the lesson, replay the exam,
 and the agent's sanity returns.
 
 6
-00:00:55,400 --> 00:01:04,400
-Codex built this app. These sanitized fixtures show how an agent's
-working memory could be debugged.
+00:00:55,200 --> 00:01:03,900
+The receipt shows the score fall and recover, the memory that caused
+it, and proof that quarantine fixed the agent without deleting the source.
 
 7
-00:01:05,300 --> 00:01:11,500
-Suspect Memories. Git bisect for an agent's learned behavior.
+00:01:04,700 --> 00:01:14,500
+The repository includes the core debugger, terminal dashboard, automated video
+pipeline, and every proof artifact. Suspect Memories finds the memory that broke your agent.

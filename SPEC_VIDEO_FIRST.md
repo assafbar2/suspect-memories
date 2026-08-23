@@ -255,12 +255,11 @@ The build exists to serve these moments and nothing else:
    origin.
 4. **The recovery:** quarantine triggers a rerun, the chart climbs to 92%, and
    the issue becomes resolved.
-5. **The meta-moment:** sanitized Codex-style memories from the build process
-   appear briefly with the line: "Codex built this app. These are its
-   memories. This can debug the brain of its own author."
+5. **The evidence receipt:** one core-generated view shows the complete score
+   path, suspect provenance, affected evals, quarantine, reversibility, and
+   source preservation.
 
-The meta-moment is included only if it can be made safe and polished within
-20 minutes. Otherwise the recovery remains the climax.
+The evidence receipt is the final proof moment before the title card.
 
 ## Video contract
 
@@ -283,13 +282,13 @@ cached. If that cache is unavailable, use macOS `say` and continue.
 
 | Time | Picture | Narration purpose |
 | --- | --- | --- |
-| 0–6s | Healthy chart and product name | Establish that agents learn and can learn incorrectly |
-| 6–15s | Session #12 lands; score drops; issue appears | Show the failure without explanation overhead |
-| 15–32s | Bisect stream narrows 32 memories to one | Make the engineering visually legible |
+| 0–10s | Full-screen problem/solution hook, then healthy chart | Give judges time to read the category and register the healthy 92% baseline |
+| 10–19s | Session #12 lands; score drops; issue appears | Show the failure without explanation overhead |
+| 19–32s | Bisect stream narrows 32 memories to one | Make the engineering visually legible |
 | 32–43s | Suspect memory reveal | Deliver the central payoff |
 | 43–55s | Quarantine and recovery animation | Complete the debugging story |
-| 55–65s | Codex memory meta-moment or clean hero view | Connect the project to its machine-built origin |
-| 65–72s | Final title card | Leave the name and one-line pitch on screen |
+| 55–65s | Core-generated evidence receipt | Prove the full causal chain in one readable view |
+| 64.5–75s | Repository title card | Leave the purpose, repository map, and event attribution on screen |
 
 Narration lives in `demo/VIDEO.md`. Use short declarative sentences with room
 for the visuals to breathe. Captions are mandatory because judges may watch
@@ -299,10 +298,12 @@ Final title card:
 
 ```text
 SUSPECT MEMORIES
-Git bisect for an agent's learned behavior.
+Find the memory that broke your agent.
+Git bisect for learned state.
 
 built, tested, and narrated by machines
-Greptile Fast Hackathon 2026
+The Fast Hackathon · Y Combinator
+hosted by Greptile · Stripe sponsor · August 2026
 ```
 
 ## Execution protocol — autonomous one-shot with hard gates
@@ -388,7 +389,7 @@ Total: **240 minutes**.
 
 If time slips, cut in this order:
 
-1. Real-memory meta-moment.
+1. Any real-memory adapter stretch work.
 2. Headless live Codex execution.
 3. Secondary README documentation.
 4. Non-visible abstractions.
@@ -415,7 +416,7 @@ or external-network attempt during final rendering fail loudly.
 - Bind local HTTP and WebSocket servers to `127.0.0.1`.
 - Automated runs use an isolated demo memory directory.
 - Never render the developer's live memory directory directly.
-- Copy and sanitize any real memory selected for the meta-moment.
+- Use only isolated sanitized memory fixtures in automated runs.
 - Search fixtures, captions, logs, and rendered frames for API keys, personal
   data, private repository names, and unrelated user content.
 - Quarantine remains reversible and never deletes source memories.

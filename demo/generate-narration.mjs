@@ -19,9 +19,9 @@ if (provider === "openrouter") {
   const apiKey = process.env.OPENROUTER_API_KEY;
   if (!apiKey) throw new Error("OPENROUTER_API_KEY is required to generate natural narration");
 
-  const model = process.env.NARRATION_MODEL ?? "microsoft/mai-voice-2";
-  const voice = process.env.NARRATION_VOICE ?? "en-US-Harper:MAI-Voice-2";
-  const speed = Number(process.env.NARRATION_SPEED ?? "1.12");
+  const model = process.env.NARRATION_MODEL ?? "deepgram/aura-2";
+  const voice = process.env.NARRATION_VOICE ?? "aura-2-thalia-en";
+  const speed = Number(process.env.NARRATION_SPEED ?? "1.08");
 
   for (const [index, line] of narration.entries()) {
     const response = await fetch("https://openrouter.ai/api/v1/audio/speech", {

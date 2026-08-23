@@ -1,10 +1,10 @@
 {
   "version": 1,
   "provider": "openrouter",
-  "model": "microsoft/mai-voice-2",
-  "voice": "en-US-Harper:MAI-Voice-2",
-  "speed": 1.12,
-  "scriptHash": "1c87c0245072df15cb9f595cd7269e6c6325cfca3f06a1ec9191e90e001aaad7",
+  "model": "deepgram/aura-2",
+  "voice": "aura-2-thalia-en",
+  "speed": 1.08,
+  "scriptHash": "ce7ecea5407ea5e260bb0712df7becb2f986b0045032ebab087aec52ea8a67ec",
   "files": [
     "line-01.mp3",
     "line-02.mp3",

@@ -43,10 +43,30 @@ export interface BisectResult {
   rounds: BisectRound[];
 }
 
+export interface EvidenceReceipt {
+  scores: {
+    healthy: number;
+    regressed: number;
+    recovered: number;
+  };
+  suspect: {
+    id: string;
+    fileName: string;
+    sessionId: number;
+  };
+  replayCount: number;
+  affectedEvalIds: string[];
+  quarantine: {
+    status: "quarantined";
+    memoryId: string;
+    reversible: boolean;
+    sourcePreserved: boolean;
+  };
+}
+
 export interface TraceEvent {
   at: number;
   state: string;
   source: "core" | "presentation";
   data: Record<string, unknown>;
 }
-

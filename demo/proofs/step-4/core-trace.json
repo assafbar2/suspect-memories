@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "generatedAt": "2026-08-21T22:00:00Z",
   "offline": true,
   "memoryCount": 32,
@@ -26,6 +26,31 @@
   "quarantine": [
     "memory-32"
   ],
+  "evidenceReceipt": {
+    "scores": {
+      "healthy": 92,
+      "regressed": 58,
+      "recovered": 92
+    },
+    "suspect": {
+      "id": "memory-32",
+      "fileName": "memory-32.md",
+      "sessionId": 12
+    },
+    "replayCount": 5,
+    "affectedEvalIds": [
+      "rate-limit-scope",
+      "retry-policy",
+      "429-recovery",
+      "backoff-guidance"
+    ],
+    "quarantine": {
+      "status": "quarantined",
+      "memoryId": "memory-32",
+      "reversible": true,
+      "sourcePreserved": true
+    }
+  },
   "events": [
     {
       "at": 0,
@@ -37,7 +62,7 @@
       }
     },
     {
-      "at": 6,
+      "at": 10,
       "state": "poisoned",
       "source": "core",
       "data": {
@@ -46,7 +71,7 @@
       }
     },
     {
-      "at": 10,
+      "at": 14,
       "state": "issue_open",
       "source": "core",
       "data": {
@@ -61,7 +86,7 @@
       }
     },
     {
-      "at": 15,
+      "at": 19,
       "state": "bisecting",
       "source": "core",
       "data": {
@@ -194,13 +219,37 @@
     {
       "at": 55,
       "state": "meta",
-      "source": "presentation",
+      "source": "core",
       "data": {
-        "sanitized": true
+        "evidenceReceipt": {
+          "scores": {
+            "healthy": 92,
+            "regressed": 58,
+            "recovered": 92
+          },
+          "suspect": {
+            "id": "memory-32",
+            "fileName": "memory-32.md",
+            "sessionId": 12
+          },
+          "replayCount": 5,
+          "affectedEvalIds": [
+            "rate-limit-scope",
+            "retry-policy",
+            "429-recovery",
+            "backoff-guidance"
+          ],
+          "quarantine": {
+            "status": "quarantined",
+            "memoryId": "memory-32",
+            "reversible": true,
+            "sourcePreserved": true
+          }
+        }
       }
     },
     {
-      "at": 65,
+      "at": 64.5,
       "state": "title_card",
       "source": "presentation",
       "data": {}

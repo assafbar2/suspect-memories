@@ -1,10 +1,12 @@
 # Suspect Memories
 
-**An AI agent learned the wrong thing. This finds the memory that did it.**
+**Find the memory that broke your agent.**
+
+Git bisect for learned state.
 
 [![Watch Suspect Memories](demo/hero.png)](demo/video.mp4)
 
-**[▶ Watch the 72-second submission video](demo/video.mp4)**
+**[▶ Watch the 75-second submission video](demo/video.mp4)**
 
 **[▶ Watch the same flow recorded in visible Google Chrome](demo/browser-walkthrough.mp4)**
 
@@ -25,9 +27,30 @@ memory lands → fixed exam falls 92% → 58% → issue opens
 - The standalone core genuinely identifies `memory-32` in five replays.
 - Quarantine genuinely excludes the memory and restores the score.
 - The dashboard reads the event trace produced by that core.
+- The evidence receipt displays scores, suspect provenance, affected evals,
+  quarantine, and source preservation directly from that trace.
 - The submitted video makes no model calls and attempts no external requests.
 
 Presentation timing is choreographed. The result is not.
+
+## What the Sanity Score Means
+
+The score does **not** score a memory itself. It scores how well the agent
+behaves when a particular set of memories is included.
+
+The agent takes a fixed twelve-question exam. Each deterministic grader is
+worth one point:
+
+```text
+Sanity = passed questions ÷ 12 × 100
+```
+
+- Healthy: `11/12 = 92%`
+- With the poison: four previously passing answers change, so `7/12 = 58%`
+- After quarantine: the poison is excluded and the score returns to `11/12 = 92%`
+
+The bisection engine then replays only the four questions that changed while it
+narrows the memory set from 32 candidates to one suspect.
 
 ## Run It
 
@@ -75,14 +98,35 @@ Codex-style Markdown fixtures
     core event trace ──► terminal dashboard ──► browser capture
 ```
 
+### The Memory Boundary
+
+The core does not depend on Markdown, a database, or any specific memory
+provider. It talks to a small `MemoryStore` contract:
+
+```text
+core → MemoryStore → provider adapter → memories + quarantine state
+```
+
+The current `FileMemoryStore` adapter reads isolated Markdown fixtures.
+`inject` converts a selected memory subset into replay context while leaving
+quarantined IDs out. Quarantine never edits or deletes the source memory; it
+writes to a separate JSON exclusion list.
+
+That boundary keeps the exam and bisection logic storage-independent, and it
+treats memory content as external input that must be escaped before reaching
+the dashboard.
+
 ## Honest Boundary
 
 This is a deterministic, single-culprit hackathon prototype. It does not claim
 statistical confidence, interacting-memory attribution, production monitoring,
-or support for arbitrary memory providers. The Codex-style memories shown in
-the meta beat are explicitly sanitized fixtures, not captured personal memory.
+or support for arbitrary memory providers. All memories are explicitly
+sanitized fixtures, not captured personal memory.
 
-Built in one afternoon with Codex for the Greptile Fast Hackathon 2026.
+Built with Codex at **The Fast Hackathon at Y Combinator**, hosted by
+**Greptile**, with **Stripe** as a sponsor — August 2026.
 
 For the exact verification sequence and expected output, see
 [`TESTING.md`](TESTING.md).
+
+For a guided source tour, see [`CODE_WALKTHROUGH.md`](CODE_WALKTHROUGH.md).

@@ -1,0 +1,64 @@
+{
+  "ok": true,
+  "recordedAt": "2026-08-23T16:14:08-07:00",
+  "eventBranch": "hackathon-2026",
+  "traceVersion": 2,
+  "evidenceReceiptVisible": true,
+  "eventBranding": "The Fast Hackathon at Y Combinator · hosted by Greptile · Stripe sponsor · August 2026",
+  "videoOnlySubmission": true,
+  "versionOneTag": "submission-video-v1",
+  "openingHookVisible": true,
+  "amberCaptionsVisible": true,
+  "repositoryMapVisible": true,
+  "introDurationSeconds": 8,
+  "timelineSynchronized": true,
+  "regressionAtSeconds": 10,
+  "healthyBaselineVisibleSeconds": 2.6,
+  "purposeFirstTitle": "Find the memory that broke your agent.",
+  "methodAnalogy": "Git bisect for learned state.",
+  "freshArtifacts": [
+    "demo/video.mp4",
+    "demo/browser-walkthrough.mp4",
+    "demo/hero.png",
+    "demo/proofs/step-2/meta.png",
+    "demo/proofs/step-6/contact-sheet.png",
+    "demo/proofs/browser/frame-60-receipt.png",
+    "demo/proofs/browser/frame-70-repo.png",
+    "demo/narration-cache/manifest.json"
+  ],
+  "voice": {
+    "provider": "openrouter",
+    "model": "deepgram/aura-2",
+    "voice": "aura-2-thalia-en",
+    "speed": 1.08,
+    "cachedBeforeOfflineRender": true
+  },
+  "video": {
+    "durationSeconds": 75,
+    "codec": "h264",
+    "width": 1440,
+    "height": 900,
+    "audioCodec": "aac",
+    "audioSampleRate": 48000,
+    "channels": 2,
+    "integratedLufs": -15.4,
+    "truePeakDbtp": -1.4,
+    "credentialsRemoved": true,
+    "externalRequests": 0,
+    "twoRenderTimingVerified": true,
+    "minimumSsim": 0.99,
+    "preRollTrimmedFromMeasuredStart": true
+  },
+  "browser": {
+    "channel": "chrome",
+    "headless": false,
+    "durationSeconds": 75,
+    "externalRequests": 0
+  },
+  "mutedPlayback": {
+    "ended": true,
+    "muted": true,
+    "playbackRate": 1,
+    "durationSeconds": 75
+  }
+}
