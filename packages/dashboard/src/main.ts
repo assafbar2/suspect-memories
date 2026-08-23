@@ -115,7 +115,7 @@ const captions: Record<DemoState, string> = {
   recovering: "Quarantine is reversible. Remove the lesson, replay the exam, and the agent's sanity returns.",
   resolved: "Quarantine is reversible. Remove the lesson, replay the exam, and the agent's sanity returns.",
   meta: "The receipt shows the score fall and recover, the memory that caused it, and proof that quarantine fixed the agent without deleting the source.",
-  title_card: "Suspect Memories finds the memory that broke your agent. Built with Codex at The Fast Hackathon.",
+  title_card: "The repository includes the core debugger, terminal dashboard, automated video pipeline, and every proof artifact. Suspect Memories finds the memory that broke your agent.",
 };
 
 const bisectEvent = coreTrace.events.find((event) => event.state === "bisecting");
@@ -320,14 +320,29 @@ const renderEvidenceReceipt = (): string => {
     </section>`;
 };
 
+const renderIntro = (): string => `
+  <section class="intro-slide">
+    <div class="intro-mark">SUSPECT MEMORIES</div>
+    <div class="intro-rule"></div>
+    <p>Git finds the commit that broke production.</p>
+    <h2>Suspect Memories finds the memory that broke your agent.</h2>
+    <div class="intro-cursor">█</div>
+  </section>`;
+
 const renderTitle = (): string => `
-  <main class="title-screen">
+  <main class="title-screen repo-title-screen">
     <div class="title-mark">SM<span>_</span></div>
-    <div class="title-kicker">REGRESSION DEBUGGING FOR AI MEMORY</div>
-    <h1>SUSPECT<br />MEMORIES</h1>
+    <div class="title-kicker">OPEN THE REPO</div>
+    <h1>SUSPECT MEMORIES</h1>
     <p>Find the memory that broke your agent.</p>
     <div class="title-method">Git bisect for learned state.</div>
-    <div class="title-rule"></div>
+    <div class="repo-url">github.com/assafbar2/suspect-memories</div>
+    <div class="repo-map">
+      <div><strong>packages/core</strong><span>exam · bisection · quarantine · receipt</span></div>
+      <div><strong>packages/dashboard</strong><span>terminal UI · state machine · trace rendering</span></div>
+      <div><strong>demo</strong><span>narration · browser capture · submission videos</span></div>
+      <div><strong>demo/proofs</strong><span>core · integration · security · offline verification</span></div>
+    </div>
     <div class="title-credit">built, tested, and narrated by machines</div>
     <div class="title-event">THE FAST HACKATHON · Y COMBINATOR</div>
     <div class="title-sponsor">HOSTED BY GREPTILE · STRIPE SPONSOR · AUGUST 2026</div>
@@ -361,6 +376,7 @@ const render = (state: DemoState): void => {
 
   app.innerHTML = `
     <div class="app-shell">
+      ${state === "healthy" ? renderIntro() : ""}
       <header class="topbar">
         <div class="brand-lockup">
           <span class="brand-glyph">SM_</span>

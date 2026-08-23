@@ -288,7 +288,7 @@ cached. If that cache is unavailable, use macOS `say` and continue.
 | 32–43s | Suspect memory reveal | Deliver the central payoff |
 | 43–55s | Quarantine and recovery animation | Complete the debugging story |
 | 55–65s | Core-generated evidence receipt | Prove the full causal chain in one readable view |
-| 65–72s | Final title card | Leave the name and one-line pitch on screen |
+| 64.5–75s | Repository title card | Leave the purpose, repository map, and event attribution on screen |
 
 Narration lives in `demo/VIDEO.md`. Use short declarative sentences with room
 for the visuals to breathe. Captions are mandatory because judges may watch

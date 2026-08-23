@@ -1,11 +1,15 @@
 {
   "ok": true,
-  "recordedAt": "2026-08-23T14:16:31-07:00",
+  "recordedAt": "2026-08-23T14:55:26-07:00",
   "eventBranch": "hackathon-2026",
   "traceVersion": 2,
   "evidenceReceiptVisible": true,
   "eventBranding": "The Fast Hackathon at Y Combinator · hosted by Greptile · Stripe sponsor · August 2026",
   "videoOnlySubmission": true,
+  "versionOneTag": "submission-video-v1",
+  "openingHookVisible": true,
+  "amberCaptionsVisible": true,
+  "repositoryMapVisible": true,
   "purposeFirstTitle": "Find the memory that broke your agent.",
   "methodAnalogy": "Git bisect for learned state.",
   "freshArtifacts": [
@@ -15,17 +19,18 @@
     "demo/proofs/step-2/meta.png",
     "demo/proofs/step-6/contact-sheet.png",
     "demo/proofs/browser/frame-60-receipt.png",
+    "demo/proofs/browser/frame-70-repo.png",
     "demo/narration-cache/manifest.json"
   ],
   "voice": {
     "provider": "openrouter",
-    "model": "microsoft/mai-voice-2",
-    "voice": "en-US-Harper:MAI-Voice-2",
-    "speed": 1.12,
+    "model": "deepgram/aura-2",
+    "voice": "aura-2-thalia-en",
+    "speed": 1.08,
     "cachedBeforeOfflineRender": true
   },
   "video": {
-    "durationSeconds": 72,
+    "durationSeconds": 75,
     "codec": "h264",
     "width": 1440,
     "height": 900,
@@ -42,13 +47,13 @@
   "browser": {
     "channel": "chrome",
     "headless": false,
-    "durationSeconds": 72,
+    "durationSeconds": 75,
     "externalRequests": 0
   },
   "mutedPlayback": {
     "ended": true,
     "muted": true,
     "playbackRate": 1,
-    "durationSeconds": 72
+    "durationSeconds": 75
   }
 }

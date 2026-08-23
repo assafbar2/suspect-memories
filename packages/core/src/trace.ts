@@ -58,7 +58,7 @@ export const generateCoreTrace = async (repositoryRoot: string) => {
     { at: 47, state: "recovering", source: "core", data: { evalIds: regressionEvalIds } },
     { at: 53, state: "resolved", source: "core", data: { score: recovered.score, session: 13 } },
     { at: 55, state: "meta", source: "core", data: { evidenceReceipt } },
-    { at: 65, state: "title_card", source: "presentation", data: {} },
+    { at: 64.5, state: "title_card", source: "presentation", data: {} },
   ];
 
   return {

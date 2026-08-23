@@ -3,12 +3,15 @@
   "browserChannel": "chrome",
   "headless": false,
   "blockedRequests": [],
-  "recordedAt": "2026-08-23T14:16:31-07:00",
+  "recordedAt": "2026-08-23T14:55:26-07:00",
   "traceVersion": 2,
   "evidenceReceiptVisible": true,
   "eventBrandingVisible": true,
   "purposeFirstTitleVisible": true,
-  "durationSeconds": 72,
+  "repositoryMapVisible": true,
+  "openingHookVisible": true,
+  "amberCaptionsVisible": true,
+  "durationSeconds": 75,
   "video": {
     "codec": "h264",
     "width": 1440,
@@ -21,8 +24,8 @@
   },
   "narration": {
     "provider": "openrouter",
-    "model": "microsoft/mai-voice-2",
-    "voice": "en-US-Harper:MAI-Voice-2",
+    "model": "deepgram/aura-2",
+    "voice": "aura-2-thalia-en",
     "cachedBeforeOfflineRender": true
   },
   "output": "demo/browser-walkthrough.mp4"

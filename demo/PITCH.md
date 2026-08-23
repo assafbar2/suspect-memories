@@ -6,12 +6,12 @@ for an in-room demo, follow-up conversation, or Q&A.
 
 ## Recommended Format
 
-Do not speak over the demo. Introduce the problem, play the 72-second narrated
+Do not speak over the demo. Introduce the problem, play the 75-second narrated
 video, then close with what is technically real.
 
 ```text
 ~25 seconds speaking
-→ 72-second video
+→ 75-second video
 → ~20 seconds speaking
 = roughly two minutes
 ```

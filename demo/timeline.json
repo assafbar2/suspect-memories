@@ -1,5 +1,5 @@
 {
-  "durationSeconds": 72,
+  "durationSeconds": 75,
   "events": [
     { "at": 0, "state": "healthy" },
     { "at": 6, "state": "poisoned" },
@@ -10,7 +10,6 @@
     { "at": 47, "state": "recovering" },
     { "at": 53, "state": "resolved" },
     { "at": 55, "state": "meta" },
-    { "at": 65, "state": "title_card" }
+    { "at": 64.5, "state": "title_card" }
   ]
 }
-

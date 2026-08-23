@@ -167,7 +167,7 @@ Expected output:
 demo/video.mp4
 ```
 
-The command takes roughly 90 seconds because it captures the full 72-second
+The command takes roughly 90 seconds because it captures the full 75-second
 timeline in real time. It must report zero blocked external requests.
 
 Open the video:
@@ -239,7 +239,7 @@ Allow several minutes. Expected result:
 - Every sampled SSIM value is at least `0.975`; this tolerates the blinking
   cursor while still catching state or timing drift.
 - Loudness is between `-18` and `-14` LUFS.
-- Both outputs are 72 seconds, H.264, 1440×900, and contain 48 kHz stereo AAC.
+- Both outputs are 75 seconds, H.264, 1440×900, and contain 48 kHz stereo AAC.
 
 Review the generated contact sheet:
 
@@ -261,8 +261,8 @@ Expected result:
   "ended": true,
   "muted": true,
   "playbackRate": 1,
-  "currentTime": 72,
-  "duration": 72
+  "currentTime": 75,
+  "duration": 75
 }
 ```
 

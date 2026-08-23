@@ -197,3 +197,16 @@
 - Verified: 72 seconds, H.264 1440×900, AAC 48 kHz stereo, -15.5 LUFS / -1.5 dBTP
 - Offline proof: credentials removed, no forbidden model calls, timing verified twice
 - Muted proof: complete at 1× playback
+
+## Hackathon phase 7 — submission video version two
+
+- Completed: August 23, 2026 at 2:55:26 PM PDT
+- Preserved: version one at Git tag `submission-video-v1`
+- Opening: added a five-second full-screen problem/solution hook
+- Captions: changed to larger bold amber text with a stronger border
+- Voice: switched the complete narration to Deepgram Aura-2 Thalia at speed 1.08
+- Receipt narration: rewritten as natural speech rather than a checklist
+- Final slide: added repository URL and maps for core, dashboard, demo, and proofs
+- Duration: extended from 72 to 75 seconds
+- Repository docs: added a plain-English explanation of the memory boundary and Sanity score
+- Verification: two offline renders, 75-second muted playback, timing comparison, audio normalization, and visible Chrome recording pass

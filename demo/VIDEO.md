@@ -1,4 +1,4 @@
-# Suspect Memories — 72-second video contract
+# Suspect Memories — 75-second video contract
 
 The video is the submission. It must explain the problem, solution, proof, and
 event context without a live presenter. Picture timing is deterministic,
@@ -16,9 +16,9 @@ core.
 | 32–43s | 11s | `suspect_found` | The suspect card expands. The poison memory is shown verbatim with session, file, and five-replay count. | “One memory survives. A plausible lesson, written in session twelve, taught the agent to bypass a global rate limit.” |
 | 43–55s | 12s | `quarantining` → `recovering` → `resolved` | `[ q ] quarantine` fires. The memory moves to quarantine, exam checks flip green, and Sanity climbs back to 92%. | “Quarantine is reversible. Remove the lesson, replay the exam, and the agent’s sanity returns.” |
 | 55–65s | 10s | `meta` | A full-screen evidence receipt shows the score path, suspect provenance, affected evals, quarantine, and source preservation. | “The evidence receipt shows the score fall and recover, the memory that caused it, and proof that quarantine fixed the agent without deleting the source.” |
-| 65–72s | 7s | `title_card` | Clean title card with purpose-first pitch, method analogy, machine-made credit, and hackathon line. | “Suspect Memories finds the memory that broke your agent. Built with Codex at The Fast Hackathon.” |
+| 64.5–75s | 10.5s | `title_card` | Repository slide with purpose-first pitch, source map, machine-made credit, and hackathon line. | “The repository includes the core debugger, terminal dashboard, automated video pipeline, and every proof artifact. Suspect Memories finds the memory that broke your agent.” |
 
-**Total runtime: 72 seconds.**
+**Total runtime: 75 seconds.**
 
 ## State storyboard
 

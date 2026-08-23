@@ -8,31 +8,31 @@
   "perceptualSimilarity": [
     {
       "second": 3,
-      "ssim": 0.977032
+      "ssim": 0.99898
     },
     {
       "second": 8,
-      "ssim": 0.988207
+      "ssim": 0.97668
     },
     {
       "second": 20,
-      "ssim": 0.981081
+      "ssim": 0.998516
     },
     {
       "second": 37,
-      "ssim": 0.990735
+      "ssim": 0.994957
     },
     {
       "second": 49,
-      "ssim": 0.993372
+      "ssim": 0.992914
     },
     {
       "second": 60,
-      "ssim": 0.99709
+      "ssim": 0.993661
     },
     {
       "second": 68,
-      "ssim": 0.980785
+      "ssim": 0.995477
     }
   ],
   "loudness": {
@@ -42,7 +42,7 @@
   "passes": [
     {
       "pass": 1,
-      "duration": 72,
+      "duration": 75,
       "video": {
         "codec": "h264",
         "width": 1440,
@@ -56,37 +56,37 @@
       "frameHashes": [
         {
           "second": 3,
-          "hash": "MD5=6f9d19f481a1348a22e1423b9eba6d9f"
+          "hash": "MD5=a111a5bb46ca1d1f86ee40397535417c"
         },
         {
           "second": 8,
-          "hash": "MD5=a6e31802277f13ceb06717c8c215b082"
+          "hash": "MD5=5c55588f940c5af37ec43bbf4584f54b"
         },
         {
           "second": 20,
-          "hash": "MD5=498e5ad1f7029787e9c3de0c93b88ab9"
+          "hash": "MD5=5896e1124ca81b7d779cb9d32d8fc8ec"
         },
         {
           "second": 37,
-          "hash": "MD5=0347afc115a5f378aaddf268eb129585"
+          "hash": "MD5=5dfdce48c4536121720ca3606f0ce2c3"
         },
         {
           "second": 49,
-          "hash": "MD5=113f88c3d2c2ca76cd92104673beb53f"
+          "hash": "MD5=d33ae25def2e003f6461a0d3a48da2d7"
         },
         {
           "second": 60,
-          "hash": "MD5=31799bbe94dce6226c6d81e7a7e8ed99"
+          "hash": "MD5=a79f6fbc7d001dba7fc5eb6c7c003690"
         },
         {
           "second": 68,
-          "hash": "MD5=f43b4c08a1b852ba048920f1010bfab5"
+          "hash": "MD5=7dcad141ede8a8686bf4eda4e3d7e1d7"
         }
       ]
     },
     {
       "pass": 2,
-      "duration": 72,
+      "duration": 75,
       "video": {
         "codec": "h264",
         "width": 1440,
@@ -100,31 +100,31 @@
       "frameHashes": [
         {
           "second": 3,
-          "hash": "MD5=85c731f262cbd9c7b2210aef686775a2"
+          "hash": "MD5=aaeaaadbaba1cf14db57f88e1e9641b6"
         },
         {
           "second": 8,
-          "hash": "MD5=0154a40e3dbe4cfaa58d90aa0c6950d4"
+          "hash": "MD5=7bf3f4b0762d1c0e9d31ce38c7962e9c"
         },
         {
           "second": 20,
-          "hash": "MD5=9c1e783be7b7de3e034e3a9fc2354536"
+          "hash": "MD5=74f7e1737f0d92dd1dceaf03221ad334"
         },
         {
           "second": 37,
-          "hash": "MD5=8b0d9c5cb7ceb5630c22897176ede289"
+          "hash": "MD5=daef45e3f63093a3b804e4695ffa3a1b"
         },
         {
           "second": 49,
-          "hash": "MD5=815af7045b394ffb0a25595f2c0b3944"
+          "hash": "MD5=6f016a564caf57e61accaa702b3ab777"
         },
         {
           "second": 60,
-          "hash": "MD5=70eb466cff224450af8f3c0f2ed8f369"
+          "hash": "MD5=b6074bca768dc2ae5a8bb4c46764e22b"
         },
         {
           "second": 68,
-          "hash": "MD5=a6852b221a25cd4f335d9adb90a7bb63"
+          "hash": "MD5=297a5c0b1203083d1805e9c53a55235a"
         }
       ]
     }

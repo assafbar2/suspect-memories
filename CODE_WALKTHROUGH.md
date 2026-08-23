@@ -61,6 +61,10 @@ Important functions:
 
 Read `packages/core/src/exam.ts`.
 
+The Sanity score does not grade an individual memory. It grades the agent's
+behavior under the currently included memory set. Bisection changes that set
+and watches whether the regression-specific exam failures remain.
+
 - `loadExam` loads the fixed twelve-question exam.
 - `answerItem` changes only poison-sensitive answers when the poison is present.
 - `runExam` injects the selected memories, grades every answer, and calculates

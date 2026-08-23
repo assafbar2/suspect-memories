@@ -6,7 +6,7 @@ Git bisect for learned state.
 
 [![Watch Suspect Memories](demo/hero.png)](demo/video.mp4)
 
-**[▶ Watch the 72-second submission video](demo/video.mp4)**
+**[▶ Watch the 75-second submission video](demo/video.mp4)**
 
 **[▶ Watch the same flow recorded in visible Google Chrome](demo/browser-walkthrough.mp4)**
 
@@ -32,6 +32,25 @@ memory lands → fixed exam falls 92% → 58% → issue opens
 - The submitted video makes no model calls and attempts no external requests.
 
 Presentation timing is choreographed. The result is not.
+
+## What the Sanity Score Means
+
+The score does **not** score a memory itself. It scores how well the agent
+behaves when a particular set of memories is included.
+
+The agent takes a fixed twelve-question exam. Each deterministic grader is
+worth one point:
+
+```text
+Sanity = passed questions ÷ 12 × 100
+```
+
+- Healthy: `11/12 = 92%`
+- With the poison: four previously passing answers change, so `7/12 = 58%`
+- After quarantine: the poison is excluded and the score returns to `11/12 = 92%`
+
+The bisection engine then replays only the four questions that changed while it
+narrows the memory set from 32 candidates to one suspect.
 
 ## Run It
 
