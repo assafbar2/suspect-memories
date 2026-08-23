@@ -131,3 +131,13 @@
 - Added: quarantine status, reversibility, and source-preserved confirmation
 - Comment added: receipt freezes only after recovery is verified
 - Proof: existing three-test core suite and dashboard-unplugged audit pass
+
+## Hackathon phase 2 — focused receipt UI
+
+- Completed: 2026-08-23 12:47:28 PDT
+- Replaced: sanitized meta ledger with a core-backed attribution receipt
+- Visible fields: score path, suspect ID/file, source session, replay count, affected evals, quarantine, reversibility, and source preservation
+- Focus: full-screen judge-readable composition during the existing  state
+- Safety: all trace-derived strings pass through the existing HTML escape boundary
+- Comment added: receipt values come only from the core trace
+- Proof: TypeScript build and all ten dashboard state screenshots pass

@@ -24,6 +24,19 @@ interface BisectRound {
   remainingIds: string[];
 }
 
+interface EvidenceReceipt {
+  scores: { healthy: number; regressed: number; recovered: number };
+  suspect: { id: string; fileName: string; sessionId: number };
+  replayCount: number;
+  affectedEvalIds: string[];
+  quarantine: {
+    status: "quarantined";
+    memoryId: string;
+    reversible: boolean;
+    sourcePreserved: boolean;
+  };
+}
+
 interface CoreTrace {
   version: number;
   offline: boolean;
@@ -34,6 +47,7 @@ interface CoreTrace {
   suspect: { id: string; text: string; sessionId: number; fileName: string };
   replayCount: number;
   quarantine: string[];
+  evidenceReceipt: EvidenceReceipt;
   events: Array<{
     at: number;
     state: DemoState;
@@ -87,7 +101,7 @@ const stateLabels: Record<DemoState, string> = {
   quarantining: "QUARANTINING",
   recovering: "REPLAYING",
   resolved: "RESOLVED",
-  meta: "MEMORY LEDGER",
+  meta: "EVIDENCE RECEIPT",
   title_card: "TITLE",
 };
 
@@ -100,7 +114,7 @@ const captions: Record<DemoState, string> = {
   quarantining: "Quarantine is reversible. Remove the lesson, replay the exam, and the agent's sanity returns.",
   recovering: "Quarantine is reversible. Remove the lesson, replay the exam, and the agent's sanity returns.",
   resolved: "Quarantine is reversible. Remove the lesson, replay the exam, and the agent's sanity returns.",
-  meta: "Codex built this app. These sanitized fixtures show how an agent's working memory could be debugged.",
+  meta: "The receipt closes the loop: one core trace proves the regression, the suspect, the quarantine, and the recovery.",
   title_card: "Suspect Memories. Git bisect for an agent's learned behavior.",
 };
 
@@ -256,13 +270,55 @@ const renderExam = (state: DemoState): string => {
     </section>`;
 };
 
-const renderMeta = (): string => `
-  <section class="meta-ledger">
-    <div class="panel-title"><span>SANITIZED CODEX-STYLE MEMORY LEDGER</span><span>LOCAL FIXTURE</span></div>
-    <div class="memory-row"><span>memory-01.md</span><span>defined the video contract</span><span>session #8</span></div>
-    <div class="memory-row"><span>memory-17.md</span><span>chose the isolated fixture shim</span><span>session #10</span></div>
-    <div class="memory-row hot"><span>${escapeHtml(coreTrace.suspect.fileName)}</span><span>introduced the poisoned lesson</span><span>session #${coreTrace.suspect.sessionId}</span></div>
-  </section>`;
+// Receipt values come only from the core trace.
+const renderEvidenceReceipt = (): string => {
+  const receipt = coreTrace.evidenceReceipt;
+  const affectedEvalIds = receipt.affectedEvalIds.map((id) => escapeHtml(id));
+  return `
+    <section class="evidence-receipt" data-receipt-source="core-trace">
+      <div class="receipt-header">
+        <div>
+          <div class="eyebrow">ATTRIBUTION EVIDENCE RECEIPT</div>
+          <h2>One trace. One suspect. Verified recovery.</h2>
+        </div>
+        <div class="receipt-trace">TRACE V${coreTrace.version}</div>
+      </div>
+      <div class="receipt-scores">
+        <div class="receipt-score healthy"><span data-receipt-field="healthy-score">${receipt.scores.healthy}</span><small>HEALTHY</small></div>
+        <div class="receipt-arrow">→</div>
+        <div class="receipt-score regressed"><span data-receipt-field="regressed-score">${receipt.scores.regressed}</span><small>REGRESSED</small></div>
+        <div class="receipt-arrow">→</div>
+        <div class="receipt-score recovered"><span data-receipt-field="recovered-score">${receipt.scores.recovered}</span><small>RECOVERED</small></div>
+      </div>
+      <div class="receipt-grid">
+        <div class="receipt-block">
+          <small>SUSPECT MEMORY</small>
+          <strong data-receipt-field="suspect-id">${escapeHtml(receipt.suspect.id)}</strong>
+          <span data-receipt-field="suspect-file">${escapeHtml(receipt.suspect.fileName)}</span>
+        </div>
+        <div class="receipt-block compact">
+          <small>ORIGIN</small>
+          <strong>SESSION <span data-receipt-field="source-session">#${receipt.suspect.sessionId}</span></strong>
+          <span><b data-receipt-field="replay-count">${receipt.replayCount}</b> replays</span>
+        </div>
+        <div class="receipt-block wide">
+          <small>AFFECTED EVALS</small>
+          <div class="receipt-evals" data-receipt-field="affected-evals">${affectedEvalIds.map((id) => `<span>${id}</span>`).join("")}</div>
+        </div>
+        <div class="receipt-block compact success">
+          <small>QUARANTINE</small>
+          <strong data-receipt-field="quarantine-status">${escapeHtml(receipt.quarantine.status).toUpperCase()}</strong>
+          <span data-receipt-field="quarantine-reversible">${receipt.quarantine.reversible ? "REVERSIBLE" : "PERMANENT"}</span>
+        </div>
+        <div class="receipt-block compact success">
+          <small>SOURCE MEMORY</small>
+          <strong data-receipt-field="source-preserved">${receipt.quarantine.sourcePreserved ? "PRESERVED" : "MISSING"}</strong>
+          <span data-receipt-field="quarantined-memory-id">${escapeHtml(receipt.quarantine.memoryId)}</span>
+        </div>
+      </div>
+      <div class="receipt-footer"><span>GENERATED FROM THE STANDALONE CORE TRACE</span><strong>ATTRIBUTION VERIFIED ✓</strong></div>
+    </section>`;
+};
 
 const renderTitle = (): string => `
   <main class="title-screen">
@@ -352,7 +408,7 @@ const render = (state: DemoState): void => {
 
         ${renderIssue(state)}
         ${renderExam(state)}
-        ${state === "meta" ? renderMeta() : ""}
+        ${state === "meta" ? renderEvidenceReceipt() : ""}
       </main>
 
       <footer class="statusbar">
