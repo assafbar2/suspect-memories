@@ -4,7 +4,7 @@
   "model": "deepgram/aura-2",
   "voice": "aura-2-thalia-en",
   "speed": 1.08,
-  "scriptHash": "1de59e8b595e36841822eeff12dc074d4c238658a1292130323a0c64ea9a264c",
+  "scriptHash": "ce7ecea5407ea5e260bb0712df7becb2f986b0045032ebab087aec52ea8a67ec",
   "files": [
     "line-01.mp3",
     "line-02.mp3",

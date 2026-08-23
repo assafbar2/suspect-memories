@@ -10,9 +10,9 @@ core.
 
 | Time | Duration | State | Picture | Narration |
 | --- | ---: | --- | --- | --- |
-| 00–08s | 8s | `healthy` | Full-screen hook holds long enough to read, then briefly reveals the healthy 92% dashboard. | “Git finds the commit that broke production. Suspect Memories finds the memory that broke your agent.” |
-| 08–17s | 9s | `poisoned` → `issue_open` | Session 12 lands. Sanity falls from 92% to 58%. The chart turns red and Issue 1 opens without a click. | “Suspect Memories treats every session like a release. Session twelve just broke production.” |
-| 17–32s | 15s | `bisecting` | Replay lines stream. Candidate count narrows 32 → 16 → 8 → 4 → 2 → 1 while a progress rail advances. | “It replays the failed exam against smaller memory sets—thirty-two candidates, then sixteen, eight, four, two.” |
+| 00–10s | 10s | `healthy` | Full-screen hook holds long enough to read, then the healthy 92% dashboard remains visible for roughly 2.6 seconds. | “Git finds the commit that broke production. Suspect Memories finds the memory that broke your agent.” |
+| 10–19s | 9s | `poisoned` → `issue_open` | Session 12 lands. Sanity falls from 92% to 58%. The chart turns red and Issue 1 opens without a click. | “Suspect Memories treats every session like a release. Session twelve just broke production.” |
+| 19–32s | 13s | `bisecting` | Replay lines stream. Candidate count narrows 32 → 16 → 8 → 4 → 2 → 1 while a progress rail advances. | “It replays the failed exam against smaller memory sets—thirty-two candidates, then sixteen, eight, four, two.” |
 | 32–43s | 11s | `suspect_found` | The suspect card expands. The poison memory is shown verbatim with session, file, and five-replay count. | “One memory survives. A plausible lesson, written in session twelve, taught the agent to bypass a global rate limit.” |
 | 43–55s | 12s | `quarantining` → `recovering` → `resolved` | `[ q ] quarantine` fires. The memory moves to quarantine, exam checks flip green, and Sanity climbs back to 92%. | “Quarantine is reversible. Remove the lesson, replay the exam, and the agent’s sanity returns.” |
 | 55–65s | 10s | `meta` | A full-screen evidence receipt shows the score path, suspect provenance, affected evals, quarantine, and source preservation. | “The evidence receipt shows the score fall and recover, the memory that caused it, and proof that quarantine fixed the agent without deleting the source.” |

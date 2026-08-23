@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "recordedAt": "2026-08-23T15:47:19-07:00",
+  "recordedAt": "2026-08-23T16:14:08-07:00",
   "eventBranch": "hackathon-2026",
   "traceVersion": 2,
   "evidenceReceiptVisible": true,
@@ -12,6 +12,8 @@
   "repositoryMapVisible": true,
   "introDurationSeconds": 8,
   "timelineSynchronized": true,
+  "regressionAtSeconds": 10,
+  "healthyBaselineVisibleSeconds": 2.6,
   "purposeFirstTitle": "Find the memory that broke your agent.",
   "methodAnalogy": "Git bisect for learned state.",
   "freshArtifacts": [
@@ -40,7 +42,7 @@
     "audioSampleRate": 48000,
     "channels": 2,
     "integratedLufs": -15.4,
-    "truePeakDbtp": -1.5,
+    "truePeakDbtp": -1.4,
     "credentialsRemoved": true,
     "externalRequests": 0,
     "twoRenderTimingVerified": true,

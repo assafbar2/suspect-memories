@@ -133,11 +133,11 @@ body[data-state="bisecting"] .state-badge, body[data-state="suspect_found"] .sta
 .cursor { color: var(--phosphor); animation: blink 1s steps(1) infinite; }
 body[data-state="bisecting"] .log-line { opacity: 0; animation: reveal-line .35s ease forwards; animation-delay: calc(var(--line-index) * 3.1s); }
 body[data-state="bisecting"] .candidate { animation: candidate-pulse 1.2s ease both; }
-body[data-state="bisecting"] .candidate:nth-child(2) { animation-delay: 2.8s; }
-body[data-state="bisecting"] .candidate:nth-child(3) { animation-delay: 5.8s; }
-body[data-state="bisecting"] .candidate:nth-child(4) { animation-delay: 8.8s; }
-body[data-state="bisecting"] .candidate:nth-child(5) { animation-delay: 11.8s; }
-body[data-state="bisecting"] .candidate:nth-child(6) { animation-delay: 14.8s; }
+body[data-state="bisecting"] .candidate:nth-child(2) { animation-delay: 2.3s; }
+body[data-state="bisecting"] .candidate:nth-child(3) { animation-delay: 4.6s; }
+body[data-state="bisecting"] .candidate:nth-child(4) { animation-delay: 6.9s; }
+body[data-state="bisecting"] .candidate:nth-child(5) { animation-delay: 9.2s; }
+body[data-state="bisecting"] .candidate:nth-child(6) { animation-delay: 11.5s; }
 body[data-state="bisecting"] .dashboard-grid > section:not(.investigation-panel) { opacity: .28; filter: blur(.7px); }
 body[data-state="bisecting"] .investigation-panel {
   position: fixed;

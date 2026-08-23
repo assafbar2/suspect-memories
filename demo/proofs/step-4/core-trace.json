@@ -62,7 +62,7 @@
       }
     },
     {
-      "at": 8,
+      "at": 10,
       "state": "poisoned",
       "source": "core",
       "data": {
@@ -71,7 +71,7 @@
       }
     },
     {
-      "at": 12,
+      "at": 14,
       "state": "issue_open",
       "source": "core",
       "data": {
@@ -86,7 +86,7 @@
       }
     },
     {
-      "at": 17,
+      "at": 19,
       "state": "bisecting",
       "source": "core",
       "data": {

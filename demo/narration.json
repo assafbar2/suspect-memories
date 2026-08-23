@@ -5,12 +5,12 @@
     "text": "Git finds the commit that broke production. Suspect Memories finds the memory that broke your agent."
   },
   {
-    "start": 8.4,
-    "end": 16.4,
+    "start": 10.4,
+    "end": 18.4,
     "text": "Suspect Memories treats every session like a release. Session twelve just broke production."
   },
   {
-    "start": 17.3,
+    "start": 19.3,
     "end": 31.4,
     "text": "It replays the failed exam against smaller memory sets: thirty-two candidates, then sixteen, eight, four, two."
   },

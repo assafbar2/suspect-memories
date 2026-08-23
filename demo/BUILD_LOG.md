@@ -222,3 +222,17 @@
 - Proof: compares stable, downscaled grayscale frames to ignore scanline phase
 - Result: two fresh 75-second renders exceed 0.995 similarity at every sampled state
 - Muted playback: completed at 1× through 75 seconds
+
+## Hackathon phase 9 — healthy baseline hold
+
+- Completed: August 23, 2026 at 4:14:08 PM PDT
+- Preserved: prior approved cut at Git tag `submission-video-v2-approved`
+- Healthy baseline: increased visible hold from roughly 0.6 to 2.6 seconds
+- Regression: moved from 8 to 10 seconds
+- Issue: moved from 12 to 14 seconds
+- Bisection: moved from 17 to 19 seconds and compressed safely before the fixed 32-second reveal
+- Narration and captions: shifted together; all later timing unchanged
+- Renderer: measured pre-roll remains stable with no frozen post-roll in the final cut
+- Proof: two fresh renders exceed 0.995 structural similarity at all stable checkpoints
+- Audio: Thalia narration at -15.4 LUFS / -1.4 dBTP
+- Muted playback: completed at 1× through 75 seconds

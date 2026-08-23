@@ -2,9 +2,9 @@
   "durationSeconds": 75,
   "events": [
     { "at": 0, "state": "healthy" },
-    { "at": 8, "state": "poisoned" },
-    { "at": 12, "state": "issue_open" },
-    { "at": 17, "state": "bisecting" },
+    { "at": 10, "state": "poisoned" },
+    { "at": 14, "state": "issue_open" },
+    { "at": 19, "state": "bisecting" },
     { "at": 32, "state": "suspect_found" },
     { "at": 43, "state": "quarantining" },
     { "at": 47, "state": "recovering" },
