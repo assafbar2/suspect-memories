@@ -108,3 +108,16 @@
 - Judge docs: rewrote README to a 345-word, two-minute scan with video links, real-proof bullets, four-command run path, and explicit limitations
 - Consistency: removed the stale “no other AI vendor” claim and documented narration as build-time tooling only
 - Verification: core, XSS boundary, integration, human-voice render, visible-Chrome recording, audio normalization, muted playback, and link checks passed
+
+## Hackathon live baseline
+
+- Recorded: August 23, 2026 at 12:43:11 PM PDT
+- Branch: `hackathon-2026`
+- First event-time disclosure commit: `59fcd64`
+- Prepared prototype baseline: `a12530b` / `pre-hackathon-prototype`
+- PREWORK.md SHA-256: `19ce52182cf3846580a51b7469df36c840e529dabda546414388134e7375e9e4`
+- Core: 3 tests passed; `92 → 58 → 92`; `memory-32`; five replays
+- Audit: dashboard unplugged and green
+- Integration: two rehearsals matched the disk trace; memory markup remained inert
+- Video: 72 seconds, 1440×900 H.264, 48 kHz stereo AAC, -15.6 LUFS / -1.5 dBTP
+- Baseline verdict: green before event-time product changes

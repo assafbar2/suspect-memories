@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "recordedAt": "2026-08-23T12:43:11-07:00",
+  "branch": "hackathon-2026",
+  "baselineCommit": "59fcd64",
+  "preparedPrototypeCommit": "a12530b",
+  "preparedPrototypeTag": "pre-hackathon-prototype",
+  "preworkSha256": "19ce52182cf3846580a51b7469df36c840e529dabda546414388134e7375e9e4",
+  "core": {
+    "testsPassed": 3,
+    "scores": {
+      "healthy": 92,
+      "poisoned": 58,
+      "recovered": 92
+    },
+    "suspect": "memory-32",
+    "replayCount": 5,
+    "dashboardUnplugged": true
+  },
+  "integration": {
+    "ok": true,
+    "rehearsals": 2,
+    "traceMatchesDisk": true,
+    "memoryMarkupEscaped": true
+  },
+  "video": {
+    "proofOk": true,
+    "credentialsRemoved": true,
+    "timingIdentical": true,
+    "durationSeconds": 72,
+    "width": 1440,
+    "height": 900,
+    "audioSampleRate": 48000,
+    "integratedLufs": -15.6,
+    "truePeakDbtp": -1.5
+  }
+}
