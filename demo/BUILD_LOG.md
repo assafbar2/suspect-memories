@@ -173,3 +173,13 @@
 - Browser: installed Google Chrome, visible run, `headless: false`, no external requests
 - Documentation: README, specification, test guide, demo script, video contract updated
 - Verdict: event branch ready for review; not merged into main
+
+## Hackathon phase 5 — presentation and event branding
+
+- Completed: 2026-08-23 1:23:16 PM PDT
+- PREWORK.md: cleaned, shortened, and updated with prepared versus live work
+- Branding: The Fast Hackathon at Y Combinator, hosted by Greptile, Stripe sponsor, August 2026
+- Added: `CODE_WALKTHROUGH.md` with a function-by-function reading path
+- Added: `demo/PITCH.md` with a two-minute script, close, and likely Q&A
+- Rendered: fresh branded submission video and visible Chrome walkthrough
+- Verified: TypeScript build, dashboard screenshots, two offline renders, audio, timing, and muted playback

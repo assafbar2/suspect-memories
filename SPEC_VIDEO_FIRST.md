@@ -301,7 +301,8 @@ SUSPECT MEMORIES
 Git bisect for an agent's learned behavior.
 
 built, tested, and narrated by machines
-Greptile Fast Hackathon 2026
+The Fast Hackathon · Y Combinator
+hosted by Greptile · Stripe sponsor · August 2026
 ```
 
 ## Execution protocol — autonomous one-shot with hard gates

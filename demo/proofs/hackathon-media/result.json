@@ -1,9 +1,10 @@
 {
   "ok": true,
-  "recordedAt": "2026-08-23T13:01:33-07:00",
+  "recordedAt": "2026-08-23T13:23:16-07:00",
   "eventBranch": "hackathon-2026",
   "traceVersion": 2,
   "evidenceReceiptVisible": true,
+  "eventBranding": "The Fast Hackathon at Y Combinator · hosted by Greptile · Stripe sponsor · August 2026",
   "freshArtifacts": [
     "demo/video.mp4",
     "demo/browser-walkthrough.mp4",

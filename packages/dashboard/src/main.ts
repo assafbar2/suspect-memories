@@ -328,7 +328,8 @@ const renderTitle = (): string => `
     <p>Git bisect for an agent's learned behavior.</p>
     <div class="title-rule"></div>
     <div class="title-credit">built, tested, and narrated by machines</div>
-    <div class="title-event">GREPTILE FAST HACKATHON 2026</div>
+    <div class="title-event">THE FAST HACKATHON · Y COMBINATOR</div>
+    <div class="title-sponsor">HOSTED BY GREPTILE · STRIPE SPONSOR · AUGUST 2026</div>
     <div class="video-caption title-caption">${captions.title_card}</div>
   </main>`;
 
