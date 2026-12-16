@@ -10,3 +10,4 @@ demo/.codex-home/
 demo/state/
 *.log
 Full SPEC.md
+.suspect-memories-quarantine.json

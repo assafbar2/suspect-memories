@@ -67,20 +67,57 @@ Sanity = passed questions ÷ 12 × 100
 The bisection engine then replays only the four questions that changed while it
 narrows the memory set from 32 candidates to one suspect.
 
-## Run It
+## Use It on Real Agents & Memories
 
-Requirements: Node.js 22+, pnpm, ffmpeg/ffprobe, and Chrome or Chromium.
+Suspect Memories ships a zero-dependency TypeScript core (`@suspect-memories/core`) and CLI that work against real models, arbitrary agent commands, Markdown memory folders (with or without YAML frontmatter), and JSONL exports.
+
+```bash
+# Score an agent's current memory set against an exam
+pnpm cli exam --memories ./memories --exam ./exam.json \
+  --runner openai --model gpt-4o-mini
+
+# Isolate the culprit memory (auto-escalates from binary bisect to ddmin for interacting pairs)
+pnpm cli bisect --memories ./memories.jsonl --exam ./exam.json \
+  --runner openai --model gpt-4o-mini --apply-quarantine
+
+# Bisect ANY external agent (Python, Go, LangGraph, Codex, Claude Code) via stdin/stdout JSON
+pnpm cli bisect --memories ./memories --exam ./exam.json \
+  --runner cmd --cmd "python my_agent_eval.py" --strategy auto --json
+
+# Reversible quarantine management (never deletes source memories)
+pnpm cli quarantine mem-32 --memories ./memories
+pnpm cli unquarantine mem-32 --memories ./memories
+```
+
+Supported runners:
+- `--runner fixture` — deterministic offline fixture runner (default for tests and demo traces)
+- `--runner openai` — any OpenAI-compatible Chat Completions endpoint (`OPENAI_API_KEY`, `--base-url` for OpenRouter, Ollama, vLLM, LM Studio)
+- `--runner anthropic` — Anthropic Messages API (`ANTHROPIC_API_KEY`)
+- `--runner cmd --cmd "..."` — universal shell adapter; receives `{ item, memoryContext, memories }` JSON on stdin and reads the answer from stdout
+
+Supported attribution strategies:
+- `--strategy auto` *(default)* — runs $O(\log N)$ binary search first and automatically escalates to **Delta Debugging (`ddmin`)** if no single memory reproduces the failure alone
+- `--strategy bisect` — fast $O(\log N)$ single-culprit binary search
+- `--strategy ddmin` — Andreas Zeller's Delta Debugging with subset memoization to isolate minimal multi-memory interacting failure sets
+
+## Run the Offline Demo & Verification
+
+Requirements: Node.js 22+, pnpm (plus ffmpeg/ffprobe and Chrome/Chromium only if re-rendering video).
 
 ```bash
 pnpm install
-pnpm setup
-pnpm test:core
-pnpm video
+pnpm typecheck
+pnpm test
+pnpm audit:core
+pnpm build
 ```
 
-The final file is `demo/video.mp4`. Natural narration is already cached, so the
-render stays offline. On macOS, the renderer can fall back to `say` if the cache
-is missing.
+To re-render the offline 75-second hackathon video (`demo/video.mp4`):
+
+```bash
+pnpm setup
+pnpm video
+```
 
 To regenerate the natural voice through OpenRouter:
 
@@ -88,8 +125,7 @@ To regenerate the natural voice through OpenRouter:
 pnpm voice:openrouter
 ```
 
-To watch Codex drive the exact flow in a visible Google Chrome window and
-record that browser viewport:
+To watch the flow in a visible Google Chrome window and record that browser viewport:
 
 ```bash
 pnpm browser:record
@@ -98,50 +134,37 @@ pnpm browser:record
 ## Architecture
 
 ```text
-Codex-style Markdown fixtures
-          │
-          ▼
- deterministic exam ──► Sanity history
-          │
-          ▼
-   memory bisection ───► suspect memory
-          │
-          ▼
- quarantine overlay ──► recovered exam
-          │
-          ▼
-    core event trace ──► terminal dashboard ──► browser capture
+Markdown folder (frontmatter or plain) │ JSONL export │ InMemoryStore
+                      │
+                      ▼
+       Pluggable AgentRunner (fixture / openai / anthropic / cmd)
+                      │
+                      ▼
+       Deterministic / Multi-Trial Exam (regex + forbidden + passRate)
+                      │
+                      ▼
+   Attribution Engine (O(log N) bisect ──► auto-escalate ──► ddmin + cache)
+                      │
+                      ▼
+    Reversible Quarantine Overlay (quarantine / unquarantine) ──► recovery check
 ```
 
 ### The Memory Boundary
 
-The core does not depend on Markdown, a database, or any specific memory
-provider. It talks to a small `MemoryStore` contract:
+The core talks to a small `MemoryStore` contract (`FileMemoryStore`, `JsonlMemoryStore`, `InMemoryStore`):
 
 ```text
 core → MemoryStore → provider adapter → memories + quarantine state
 ```
 
-The current `FileMemoryStore` adapter reads isolated Markdown fixtures.
-`inject` converts a selected memory subset into replay context while leaving
-quarantined IDs out. Quarantine never edits or deletes the source memory; it
-writes to a separate JSON exclusion list.
-
-That boundary keeps the exam and bisection logic storage-independent, and it
-treats memory content as external input that must be escaped before reaching
-the dashboard.
+`inject` converts a selected memory subset into replay context while leaving quarantined IDs out. Quarantine never edits or deletes the source memory; it writes to a separate JSON exclusion list and supports reversible `unquarantine(id)`.
 
 ## Honest Boundary
 
-This is a deterministic, single-culprit hackathon prototype. It does not claim
-statistical confidence, interacting-memory attribution, production monitoring,
-or support for arbitrary memory providers. All memories are explicitly
-sanitized fixtures, not captured personal memory.
+- The built-in demo (`pnpm core:trace`, `pnpm video`) remains 100% offline and deterministic so every proof artifact is reproducible without API keys.
+- Real LLM runners (`openai`, `anthropic`, `cmd`) support `--trials N` majority voting for stochastic outputs, but attribution still depends on reproducible exam graders (`expectedPattern`, `forbiddenPattern`, `expectedSubstrings`, `forbiddenSubstrings`).
+- Originally built with Codex at **The Fast Hackathon at Y Combinator**, hosted by **Greptile**, with **Stripe** as a sponsor — August 2026.
 
-Built with Codex at **The Fast Hackathon at Y Combinator**, hosted by
-**Greptile**, with **Stripe** as a sponsor — August 2026.
-
-For the exact verification sequence and expected output, see
-[`TESTING.md`](TESTING.md).
+For the exact verification sequence and expected output, see [`TESTING.md`](TESTING.md).
 
 For a guided source tour, see [`CODE_WALKTHROUGH.md`](CODE_WALKTHROUGH.md).
